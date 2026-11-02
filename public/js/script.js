@@ -31,7 +31,8 @@ const controllerModels = {
                 layerId: "trimLayer",
                 basePath: "https://customizer.diemgaming.com.ar/ps5/trim",
                 colors: [
-                    { name: "Negro", color: "default", price: 0, type: "mate" },
+                    { name: "Default", color: "default", price: 0, type: "mate" },
+                    { name: "Negro", color: "negro", price: 6990, type: "mate" },
                     { name: "Azul Mar Claro", color: "azul-mar-claro", price: 6990, type: "mate", image: "/D%20Pad-%20Azul%20Claro.png" },
                     { name: "Verde Manzana", color: "verde-manzana", price: 6990, type: "mate" },
                     { name: "Gris", color: "gris", price: 6990, type: "mate" },
@@ -45,7 +46,8 @@ const controllerModels = {
                 layerId: "actionButtonsLayer",
                 basePath: "https://customizer.diemgaming.com.ar/ps5/action-buttons",
                 colors: [
-                    { name: "Negro", color: "default", price: 0, type: "mate" },
+                    { name: "Default", color: "default", price: 0, type: "mate" },
+                    { name: "Negro", color: "negro", price: 5000, type: "mate" },
                     { name: "Rojo", color: "rojo", price: 5000, type: "mate" },
                     { name: "Azul", color: "azul", price: 5000, type: "mate" },
                     { name: "Verde", color: "verde", price: 5000, type: "mate" },
@@ -59,7 +61,8 @@ const controllerModels = {
                 layerId: "dpadLayer",
                 basePath: "https://customizer.diemgaming.com.ar/ps5/d-pad",
                 colors: [
-                    { name: "Negro", color: "default", price: 0, type: "mate" },
+                    { name: "Default", color: "default", price: 0, type: "mate" },
+                    { name: "Negro", color: "negro", price: 5000, type: "mate" },
                     { name: "Rojo", color: "rojo", price: 5000, type: "mate" },
                     { name: "Azul", color: "azul", price: 5000, type: "mate" },
                     { name: "Verde", color: "verde", price: 5000, type: "mate" },
@@ -72,7 +75,8 @@ const controllerModels = {
                 layerId: "touchpadLayer",
                 basePath: "https://customizer.diemgaming.com.ar/ps5/touchpad",
                 colors: [
-                    { name: "Negro", color: "default", price: 0, type: "mate" },
+                    { name: "Default", color: "default", price: 0, type: "mate" },
+                    { name: "Negro", color: "negro", price: 6990, type: "mate" },
                     { name: "Gris", color: "gris", price: 6990, type: "mate" },
                     { name: "Blanco", color: "blanco", price: 6990, type: "mate" },
                     { name: "Azul", color: "azul", price: 6990, type: "mate" },
@@ -91,6 +95,7 @@ const controllerModels = {
                 ],
                 colors: [
                     { name: "Default", color: "default", price: 0, type: "mate" },
+                    { name: "Negro", color: "negro", price: 5000, type: "mate" },
                     { name: "Azul Mar Claro", color: "azul-mar-claro", price: 5000, type: "mate", images: {
                         sticksGenericLeftTop: "/azul-mar-claro-top.png",
                         sticksGenericRightTop: "/azul-mar-claro-top%20derecho.png"
@@ -108,7 +113,8 @@ const controllerModels = {
                 layerId: "ringsLayer",
                 basePath: "https://customizer.diemgaming.com.ar/ps5/rings",
                 colors: [
-                    { name: "Negro", color: "default", price: 0, type: "mate" },
+                    { name: "Default", color: "default", price: 0, type: "mate" },
+                    { name: "Negro", color: "negro", price: 5000, type: "mate" },
                     { name: "Rojo", color: "rojo", price: 5000, type: "mate" },
                     { name: "Azul", color: "azul", price: 5000, type: "mate" },
                     { name: "Cromo", color: "cromo", price: 10000, type: "mate" }
@@ -119,7 +125,7 @@ const controllerModels = {
                 layerId: "logoLayer",
                 basePath: "https://customizer.diemgaming.com.ar/ps5/logo",
                 colors: [
-                    { name: "Negro", color: "default", price: 0, type: "mate" },
+                    { name: "Default", color: "default", price: 0, type: "mate" },
                     { name: "Cromo", color: "cromo", price: 5000, type: "mate" },
                     { name: "Dorado", color: "dorado", price: 5000, type: "mate" }
                 ]
@@ -583,8 +589,14 @@ function updatePrice() {
         additionalPrice += selectedColors[part].price;
     });
 
+    const fullCustom = Object.keys(selectedColors).every(part => selectedColors[part].color !== 'default');
     totalPrice = orderTypes[selectedOrderType] + additionalPrice;
+    if (fullCustom) totalPrice = Math.round(totalPrice * 0.8);
+
     totalPriceElement.textContent = `$ ${(totalPrice / 1000).toFixed(2)}`;
+
+    const notice = document.getElementById('fullCustomNotice');
+    if (notice) notice.style.display = fullCustom ? 'block' : 'none';
 }
 
 function setupOrderType() {

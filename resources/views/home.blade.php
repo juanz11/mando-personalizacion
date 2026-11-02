@@ -119,14 +119,14 @@
                 <div class="design-carousel" id="designCarousel">
                     @for($copy = 0; $copy < 2; $copy++)
                         @foreach($designs as $design)
-                            <div class="design-card" @if($copy === 1) aria-hidden="true" @endif>
+                            <a href="/ps5?design={{ $design['slug'] }}" class="design-card" @if($copy === 1) aria-hidden="true" tabindex="-1" @endif>
                                 <div class="dc-img">
                                     <img class="dc-base" src="{{ asset('ps5-base.png') }}" alt="" aria-hidden="true" loading="lazy">
                                     <img class="dc-shell" src="{{ asset($design['img']) }}" alt="{{ $design['name'] }}" loading="lazy">
                                 </div>
                                 <h3>{{ $design['name'] }}</h3>
-                                <a href="/ps5?design={{ $design['slug'] }}" class="btn btn-primary dc-btn" tabindex="{{ $copy === 1 ? '-1' : '0' }}" data-i18n="home_designs_btn">Ver control</a>
-                            </div>
+                                <span class="btn btn-primary dc-btn" data-i18n="home_designs_btn">Ver control</span>
+                            </a>
                         @endforeach
                     @endfor
                 </div>

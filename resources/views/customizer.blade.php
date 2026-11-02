@@ -161,6 +161,7 @@ Tel: 0251-110421 / 0412-7141909
 
                 <div class="price-section">
                     <h3 class="price" id="totalPrice">$ 79.99</h3>
+                    <p id="fullCustomNotice" style="display:none; font-size:0.78rem; color:#4ade80; font-weight:600; margin:4px 0 8px;" data-i18n="custom_full_discount">¡20% OFF por personalizar TODO tu mando!</p>
                     <button type="button" class="order-btn" id="orderBtn" data-i18n="custom_quote">
                         Cotizar
                         <svg viewBox="0 0 24 24" width="20" height="20">
@@ -344,7 +345,8 @@ Tel: 0251-110421 / 0412-7141909
                     custom_modal_note: 'Usaremos los datos de tu cuenta (nombre, email y teléfono) para el pedido.',
                     custom_modal_submit: 'Confirmar pedido',
                     custom_modal_success_title: '¡Pedido recibido!',
-                    custom_modal_close: 'Cerrar'
+                    custom_modal_close: 'Cerrar',
+                    custom_full_discount: '¡20% OFF por personalizar TODO tu mando!'
                 },
                 en: {
                     custom_nav_home: 'HOME',
@@ -369,7 +371,8 @@ Tel: 0251-110421 / 0412-7141909
                     custom_modal_note: 'We will use your account details (name, email and phone) for the order.',
                     custom_modal_submit: 'Confirm order',
                     custom_modal_success_title: 'Order received!',
-                    custom_modal_close: 'Close'
+                    custom_modal_close: 'Close',
+                    custom_full_discount: '20% OFF for customizing EVERY part of your controller!'
                 }
             };
 
