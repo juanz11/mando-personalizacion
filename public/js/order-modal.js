@@ -56,6 +56,9 @@
                 summary.push(`${controllerParts[part].title}: ${color.name}`);
             }
         });
+        if (typeof getRepairSelection === 'function') {
+            getRepairSelection().items.forEach(item => summary.push(`Servicio: ${item}`));
+        }
         return summary.join(', ');
     }
 
@@ -70,7 +73,7 @@
         Object.keys(controllerParts).forEach(part => {
             const partConfig = controllerParts[part];
             const color = selectedColors[part];
-            if (!color || color.color === 'default') return;
+            if (!color || color.color === 'default' || !partConfig.basePath) return;
 
             const isPartBack = partConfig.side === 'back';
             if ((isBackView && isPartBack) || (!isBackView && !isPartBack)) {

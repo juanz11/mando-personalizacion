@@ -8,6 +8,26 @@
     <link rel="stylesheet" href="{{ asset('css/styles.css') }}?v={{ filemtime(public_path('css/styles.css')) }}">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        .section-tabs { display: flex; border: 1px solid #26282c; border-radius: 12px; overflow: hidden; margin: 18px 0 14px; background: #0b0d10; }
+        .section-tab { flex: 1; padding: 12px 8px; background: transparent; border: 0; border-bottom: 3px solid transparent; color: #cfd3da; font: 700 0.85rem 'Poppins', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; }
+        .section-tab:hover { color: #fff; }
+        .section-tab.active { color: #fff; border-bottom-color: #e31e24; }
+        .panel-section[hidden] { display: none !important; }
+        .addon-group-title { font-size: 0.95rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin: 6px 0 12px; color: #fff; }
+        .addon-group-title:not(:first-child) { margin-top: 22px; }
+        .addon-row { display: flex; align-items: center; gap: 14px; padding: 14px 16px; margin-bottom: 10px; border: 1px solid #26282c; border-radius: 12px; background: #111319; color: #fff; cursor: pointer; transition: border-color 0.2s; }
+        .addon-row:hover { border-color: #3a3d44; }
+        .addon-row:has(input:checked) { border-color: #4ade80; }
+        .addon-icon { flex: 0 0 auto; display: flex; color: #fff; }
+        .addon-info { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+        .addon-info strong { font-size: 0.95rem; }
+        .addon-info small { font-size: 0.8rem; color: #9aa0aa; line-height: 1.4; }
+        .repair-link { display: block; padding: 12px 16px; margin-bottom: 18px; border: 1px dashed #3a3d44; border-radius: 12px; color: #4ade80; font-size: 0.85rem; font-weight: 600; text-decoration: none; }
+        .repair-link:hover { border-color: #4ade80; }
+        .addon-note { font-size: 0.8rem; color: #9aa0aa; margin: -6px 0 10px; }
+        .addon-price { font-weight: 700; color: #fff; white-space: nowrap; }
+        .addon-row input { width: 20px; height: 20px; accent-color: #4ade80; flex: 0 0 auto; cursor: pointer; }
+        .tab-btn .tab-text { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; font-size: 0.62rem; font-weight: 600; line-height: 1.15; text-align: center; color: #cfd3da; }
         .order-type-btn.active {
             border-color: #4ade80 !important;
             box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.2);
@@ -41,6 +61,7 @@
                 <a href="{{ url('/') }}" class="nav-link" data-i18n="custom_nav_home">INICIO</a>
                 <a href="{{ url('/#plataformas') }}" class="nav-link" data-i18n="custom_nav_platforms">PLATAFORMAS</a>
                 <a href="{{ url('/#features') }}" class="nav-link" data-i18n="custom_nav_features">CARACTERÍSTICAS</a>
+                <a href="{{ route('repair') }}" class="nav-link" data-i18n="custom_nav_repair">REPARACIÓN</a>
                 @if(auth()->check())
                     @if(auth()->user()->isAdmin())
                         <a href="{{ route('admin.orders.index') }}" class="nav-link" style="color:#4ade80;">ADMIN</a>
@@ -171,6 +192,14 @@ Tel: 0251-110421 / 0412-7141909
                     <small style="display:block; margin-top:8px; font-size:0.75rem; color:#9aa0aa;">También podés cotizar sin registrarte</small>
                 </div>
 
+                <!-- Secciones: Cosméticos / Mods / Extras -->
+                <div class="section-tabs" role="tablist">
+                    <button type="button" class="section-tab active" data-section="cosmetics" data-i18n="custom_sec_cosmetics">Cosméticos</button>
+                    <button type="button" class="section-tab" data-section="mods" data-i18n="custom_sec_mods">Mods</button>
+                    <button type="button" class="section-tab" data-section="extras" data-i18n="custom_sec_extras">Extras</button>
+                </div>
+
+                <div class="panel-section active" data-section-panel="cosmetics">
                 <!-- Tabs Navigation -->
                 <div class="tabs-nav" id="tabsNav">
                     <button class="tab-btn active" data-tab="frontShell">
@@ -211,63 +240,93 @@ Tel: 0251-110421 / 0412-7141909
                         <!-- Se llenará dinámicamente con JavaScript -->
                     </div>
                 </div>
+                </div>
+
+                <!-- MODS -->
+                <div class="panel-section" data-section-panel="mods" hidden>
+                    <a href="{{ route('repair') }}" class="repair-link">
+                        <span data-i18n="custom_repair_link">¿Solo querés reparar tu control (drift)? Andá a Reparación →</span>
+                    </a>
+
+                    @if($model === 'xbox')
+                    <h4 class="addon-group-title" data-i18n="custom_mod_remap">Rear Button Remap Kit</h4>
+                    <p class="addon-note" data-i18n="custom_mod_remap_desc">4 botones traseros remapeables + flex cables + placa de control con LED.</p>
+                    <label class="addon-row">
+                        <span class="addon-info"><strong data-i18n="custom_mod_remap_none">Sin kit</strong></span>
+                        <span class="addon-price">$0.00</span>
+                        <input type="radio" name="xbox_remap_kit" value="none" data-repair-price="0" checked onchange="updateRepairTotal()">
+                    </label>
+                    <label class="addon-row">
+                        <span class="addon-info"><strong>Rear Button Remap Kit - White</strong></span>
+                        <span class="addon-price">+$44.99</span>
+                        <input type="radio" name="xbox_remap_kit" value="white" data-repair-price="44990" onchange="updateRepairTotal()">
+                    </label>
+                    <label class="addon-row">
+                        <span class="addon-info"><strong>Rear Button Remap Kit - Black</strong></span>
+                        <span class="addon-price">+$44.99</span>
+                        <input type="radio" name="xbox_remap_kit" value="black" data-repair-price="44990" onchange="updateRepairTotal()">
+                    </label>
+                    @endif
+
+                    <h4 class="addon-group-title" data-i18n="custom_mods_upgrades">Mejoras</h4>
+                    <label class="addon-row">
+                        <span class="addon-info">
+                            <strong data-i18n="custom_mod_clicky">Mouse Click Buttons</strong>
+                            <small data-i18n="custom_mod_clicky_desc">Botones frontales y gatillos tipo clic de mouse.</small>
+                        </span>
+                        <span class="addon-price">+$70.00</span>
+                        <input type="checkbox" data-repair-price="70000" onchange="updateRepairTotal()">
+                    </label>
+                    <label class="addon-row">
+                        <span class="addon-info">
+                            <strong data-i18n="custom_mod_back">4 Back Buttons Kit</strong>
+                            <small data-i18n="custom_mod_back_desc">Incluye carcasa compatible y grips.</small>
+                        </span>
+                        <span class="addon-price">+$70.00</span>
+                        <input type="checkbox" data-repair-price="70000" onchange="updateRepairTotal()">
+                    </label>
+                </div>
+
+                <!-- EXTRAS -->
+                <div class="panel-section" data-section-panel="extras" hidden>
+                    <h4 class="addon-group-title">Extras</h4>
+                    <label class="addon-row">
+                        <span class="addon-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                        </span>
+                        <span class="addon-info">
+                            <strong data-i18n="custom_extra_warranty">Garantía extendida (12 meses)</strong>
+                            <small data-i18n="custom_extra_warranty_desc">Pasá de la garantía estándar de 90 días (gratis) a 12 meses de cobertura.</small>
+                        </span>
+                        <span class="addon-price">+$29.99</span>
+                        <input type="checkbox" data-repair-price="29990" onchange="updateRepairTotal()">
+                    </label>
+                    <label class="addon-row">
+                        <span class="addon-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg>
+                        </span>
+                        <span class="addon-info">
+                            <strong data-i18n="custom_extra_rush">Servicio urgente</strong>
+                            <small data-i18n="custom_extra_rush_desc">Tu pedido pasa al frente de la cola. Lo armamos y enviamos más rápido.</small>
+                        </span>
+                        <span class="addon-price">+$25.00</span>
+                        <input type="checkbox" data-repair-price="25000" onchange="updateRepairTotal()">
+                    </label>
+                    <label class="addon-row">
+                        <span class="addon-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.6 2.6 0 0 1-2.6-2.6 2.6 2.6 0 0 1 3.4-2.47V9.68a5.73 5.73 0 0 0-.8-.05A5.7 5.7 0 0 0 4.16 15.3 5.7 5.7 0 0 0 9.86 21a5.7 5.7 0 0 0 5.7-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.28 4.28 0 0 1-3.26-1.48z"/></svg>
+                        </span>
+                        <span class="addon-info">
+                            <strong data-i18n="custom_extra_tiktok">Reseña en TikTok</strong>
+                            <small data-i18n="custom_extra_tiktok_desc">Mostramos tu mando personalizado en nuestro TikTok (@rtcustom) y te etiquetamos.</small>
+                        </span>
+                        <span class="addon-price">+$15.00</span>
+                        <input type="checkbox" data-repair-price="15000" onchange="updateRepairTotal()">
+                    </label>
+                </div>
             </div>
         </div>
     </main>
-
-    <!-- Repair Services -->
-    <section class='repair-section' style='padding: 60px 0; background: #0b0d10; border-top: 1px solid #26282c;'>
-        <div class='container'>
-            <div class='section-head' style='text-align: center; margin-bottom: 40px;'>
-                <span style='font-size: 0.85rem; color: #4ade80; text-transform: uppercase; letter-spacing: 0.05em;'>SERVICIOS</span>
-                <h2 style='font-size: 2rem; margin: 12px 0 16px;'>Reparación de Drift + Adicionales</h2>
-                <p style='color: #9aa0aa;'>Si ya tenés un control y necesitás reparación de sticks, acá podés ver los precios y sumar adicionales.</p>
-            </div>
-            <div class='repair-grid' style='display: grid; gap: 16px; max-width: 720px; margin: 0 auto;'>
-                <div class='repair-card' style='padding: 20px; border: 1px solid #26282c; border-radius: 16px; background: #111319;'>
-                    <h3 style='margin-bottom: 16px; font-size: 1.1rem;'>Joystick / Stick Drift Repair</h3>
-                    <label style='display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; color: #fff; cursor: pointer;'>
-                        <span>PS4 DualShock 4</span>
-                        <span style='color: #4ade80; font-weight: 600;'>$55.00</span>
-                        <input type='radio' name='repair_model' value='ps4' data-repair-price='55000' onchange='updateRepairTotal()' style='margin-left: 12px;'>
-                    </label>
-                    <label style='display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; color: #fff; cursor: pointer;'>
-                        <span>PS5 DualSense</span>
-                        <span style='color: #4ade80; font-weight: 600;'>$55.00</span>
-                        <input type='radio' name='repair_model' value='ps5' data-repair-price='55000' onchange='updateRepairTotal()' style='margin-left: 12px;'>
-                    </label>
-                    <label style='display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; color: #fff; cursor: pointer;'>
-                        <span>Xbox</span>
-                        <span style='color: #4ade80; font-weight: 600;'>$55.00</span>
-                        <input type='radio' name='repair_model' value='xbox' data-repair-price='55000' onchange='updateRepairTotal()' style='margin-left: 12px;'>
-                    </label>
-                    <label style='display: flex; align-items: center; justify-content: space-between; color: #fff; cursor: pointer;'>
-                        <span>PS5 DualSense Edge</span>
-                        <span style='color: #4ade80; font-weight: 600;'>$65.00</span>
-                        <input type='radio' name='repair_model' value='edge' data-repair-price='65000' onchange='updateRepairTotal()' style='margin-left: 12px;'>
-                    </label>
-                </div>
-
-                <div class='repair-card' style='padding: 20px; border: 1px solid #26282c; border-radius: 16px; background: #111319;'>
-                    <h3 style='margin-bottom: 16px; font-size: 1.1rem;'>Adicionales opcionales</h3>
-                    <label style='display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; color: #fff; cursor: pointer;'>
-                        <span>Mouse Click Buttons (Clicky Face + Triggers)</span>
-                        <span style='color: #4ade80; font-weight: 600;'>+$70.00</span>
-                        <input type='checkbox' data-repair-price='70000' onchange='updateRepairTotal()' style='margin-left: 12px;'>
-                    </label>
-                    <label style='display: flex; align-items: center; justify-content: space-between; color: #fff; cursor: pointer;'>
-                        <span>4 Back Buttons Kit (+ carcasa compatible + grips)</span>
-                        <span style='color: #4ade80; font-weight: 600;'>+$70.00</span>
-                        <input type='checkbox' data-repair-price='70000' onchange='updateRepairTotal()' style='margin-left: 12px;'>
-                    </label>
-                </div>
-
-                <div class='repair-total' style='text-align: right; font-size: 1.5rem; font-weight: 700;'>
-                    Total: <span id='repairTotal' style='color: #4ade80;'>$0.00</span>
-                </div>
-            </div>
-        </div>
-    </section>
 
     <!-- Footer -->
     <footer class="footer">
@@ -346,6 +405,27 @@ Tel: 0251-110421 / 0412-7141909
                     custom_modal_submit: 'Confirmar pedido',
                     custom_modal_success_title: '¡Pedido recibido!',
                     custom_modal_close: 'Cerrar',
+                    custom_sec_cosmetics: 'Cosméticos',
+                    custom_nav_repair: 'REPARACIÓN',
+                    custom_repair_link: '¿Solo querés reparar tu control (drift)? Andá a Reparación →',
+                    custom_mod_remap: 'Rear Button Remap Kit',
+                    custom_mod_remap_desc: '4 botones traseros remapeables + flex cables + placa de control con LED.',
+                    custom_mod_remap_none: 'Sin kit',
+                    custom_sec_mods: 'Mods',
+                    custom_sec_extras: 'Extras',
+                    custom_mods_drift: 'Reparación de drift (joysticks)',
+                    custom_mods_none: 'Sin reparación',
+                    custom_mods_upgrades: 'Mejoras',
+                    custom_mod_clicky: 'Mouse Click Buttons',
+                    custom_mod_clicky_desc: 'Botones frontales y gatillos tipo clic de mouse.',
+                    custom_mod_back: '4 Back Buttons Kit',
+                    custom_mod_back_desc: 'Incluye carcasa compatible y grips.',
+                    custom_extra_warranty: 'Garantía extendida (12 meses)',
+                    custom_extra_warranty_desc: 'Pasá de la garantía estándar de 90 días (gratis) a 12 meses de cobertura.',
+                    custom_extra_rush: 'Servicio urgente',
+                    custom_extra_rush_desc: 'Tu pedido pasa al frente de la cola. Lo armamos y enviamos más rápido.',
+                    custom_extra_tiktok: 'Reseña en TikTok',
+                    custom_extra_tiktok_desc: 'Mostramos tu mando personalizado en nuestro TikTok (@rtcustom) y te etiquetamos.',
                     custom_full_discount: '¡20% OFF por personalizar TODO tu mando!'
                 },
                 en: {
@@ -372,6 +452,27 @@ Tel: 0251-110421 / 0412-7141909
                     custom_modal_submit: 'Confirm order',
                     custom_modal_success_title: 'Order received!',
                     custom_modal_close: 'Close',
+                    custom_sec_cosmetics: 'Cosmetics',
+                    custom_nav_repair: 'REPAIR',
+                    custom_repair_link: 'Just need to fix your controller (stick drift)? Go to Repair →',
+                    custom_mod_remap: 'Rear Button Remap Kit',
+                    custom_mod_remap_desc: '4 remappable back buttons + flex cables + LED control board.',
+                    custom_mod_remap_none: 'No kit',
+                    custom_sec_mods: 'Mods',
+                    custom_sec_extras: 'Extras',
+                    custom_mods_drift: 'Stick drift repair',
+                    custom_mods_none: 'No repair',
+                    custom_mods_upgrades: 'Upgrades',
+                    custom_mod_clicky: 'Mouse Click Buttons',
+                    custom_mod_clicky_desc: 'Clicky face buttons and triggers.',
+                    custom_mod_back: '4 Back Buttons Kit',
+                    custom_mod_back_desc: 'Includes compatible shell and grips.',
+                    custom_extra_warranty: 'Extended Warranty (12 months)',
+                    custom_extra_warranty_desc: 'Upgrade from our standard 90 days (free) to 12 months of coverage.',
+                    custom_extra_rush: 'Rush Service',
+                    custom_extra_rush_desc: 'Move your order to the front of the queue. Build and ship faster.',
+                    custom_extra_tiktok: 'TikTok Review',
+                    custom_extra_tiktok_desc: "We'll feature your custom controller on our TikTok (@rtcustom) and tag you.",
                     custom_full_discount: '20% OFF for customizing EVERY part of your controller!'
                 }
             };
@@ -430,13 +531,40 @@ Tel: 0251-110421 / 0412-7141909
     </script>
 
     <script>
-        function updateRepairTotal() {
-            const model = document.querySelector('input[name="repair_model"]:checked');
-            const addOns = document.querySelectorAll('[data-repair-price]:checked');
+        // Devuelve el servicio de reparación y los adicionales marcados (precios en milésimas, igual que script.js)
+        function getRepairSelection() {
+            const items = [];
             let total = 0;
-            if (model) total += parseInt(model.dataset.repairPrice);
-            addOns.forEach(el => total += parseInt(el.dataset.repairPrice));
-            document.getElementById('repairTotal').textContent = `$ ${(total / 1000).toFixed(2)}`;
+            // Cada opción marcada (radio o checkbox) cuenta una sola vez
+            const checked = document.querySelectorAll('input[data-repair-price]:checked');
+            checked.forEach(el => {
+                if (!el || !(parseInt(el.dataset.repairPrice) > 0)) return;
+                total += parseInt(el.dataset.repairPrice) || 0;
+                const label = el.closest('label');
+                const nameEl = label ? (label.querySelector('.addon-info strong') || label.querySelector('span')) : null;
+                const name = nameEl ? nameEl.textContent.trim() : el.value;
+                items.push(name);
+            });
+            return { total, items };
+        }
+
+        // Pestañas Cosméticos / Mods / Extras
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.section-tab');
+            tabs.forEach(tab => tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.toggle('active', t === tab));
+                document.querySelectorAll('[data-section-panel]').forEach(panel => {
+                    panel.hidden = panel.dataset.sectionPanel !== tab.dataset.section;
+                });
+            }));
+        });
+
+        function updateRepairTotal() {
+            const { total } = getRepairSelection();
+            const repairTotalEl = document.getElementById('repairTotal');
+            if (repairTotalEl) repairTotalEl.textContent = `$ ${(total / 1000).toFixed(2)}`;
+            // Reflejar el servicio en el total principal que se envía al pago
+            if (typeof updatePrice === 'function') updatePrice();
         }
     </script>
 </body>

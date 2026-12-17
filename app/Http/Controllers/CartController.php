@@ -11,7 +11,7 @@ class CartController extends Controller
     {
         $data = $request->validate([
             'product_name' => ['required', 'string', 'max:255'],
-            'model' => ['required', 'in:ps5,xbox'],
+            'model' => ['required', 'in:ps5,xbox,repair'],
             'price' => ['required', 'numeric', 'min:0'],
             'configuration' => ['nullable', 'string'],
         ]);

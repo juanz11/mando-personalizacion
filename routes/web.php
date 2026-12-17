@@ -10,6 +10,10 @@ Route::get('/', function () {
     return view('home');
 })->name('home');
 
+Route::get('reparacion', function () {
+    return view('repair');
+})->name('repair');
+
 Route::get('/{model}', function ($model) {
     return view('customizer', ['model' => $model]);
 })->where('model', 'ps5|xbox')->name('customizer');

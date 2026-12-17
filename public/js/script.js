@@ -147,12 +147,18 @@ const controllerModels = {
         basePrice: 260000,
         parts: {
             frontShellPanel: {
-                title: "Front Shell Panel",
+                title: "Front Shell",
                 layerId: "frontShellPanelLayer",
                 basePath: "https://customizer.diemgaming.com.ar/xbox/front-shell-panel",
                 previewImage: "front.png",
+                tintSource: { type: "mate", color: "blanco" },
                 colors: [
-                    { name: "Default", color: "default", price: 0, type: "texturas", typeLabel: "Textura" },
+                    { name: "Default", color: "default", price: 0, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Black", color: "black", price: 24990, type: "standard", typeLabel: "Retail" },
+                    { name: "Neon Green", color: "neon-green", price: 29990, type: "standard", typeLabel: "Retail" },
+                    { name: "Cherry Blossoms Pink", color: "cherry-blossoms-pink", price: 29990, type: "standard", typeLabel: "Retail" },
+                    { name: "Chameleon Blue Purple", color: "chameleon-blue-purple", price: 39990, type: "standard", typeLabel: "Retail" },
+                    { name: "Vampire Red", color: "vampire-red", price: 39990, type: "standard", typeLabel: "Retail" },
                     { name: "Joker", color: "joker", price: 31970, type: "texturas", typeLabel: "Textura" },
                     { name: "Bicolor", color: "bicolor", price: 31970, type: "texturas", typeLabel: "Textura" },
                     { name: "Golden", color: "golden", price: 31970, type: "texturas", typeLabel: "Textura" },
@@ -166,31 +172,35 @@ const controllerModels = {
                 ]
             },
             actionButtons: {
-                title: "Actions Buttons",
+                title: "ABXY Buttons",
                 layerId: "actionButtonsLayer",
                 basePath: "https://customizer.diemgaming.com.ar/xbox/action-buttons",
                 previewImage: "front.png",
+                tintSource: { type: "mate", color: "amarillo" },
                 colors: [
-                    { name: "Default", color: "default", price: 0, type: "mate" },
-                    { name: "Rojo", color: "rojo", price: 5000, type: "mate" },
-                    { name: "Azul", color: "azul", price: 5000, type: "mate" },
-                    { name: "Verde", color: "verde", price: 5000, type: "mate" },
-                    { name: "Rosa", color: "rosa", price: 5000, type: "mate" },
-                    { name: "Amarillo", color: "amarillo", price: 5000, type: "mate" }
-                ]
-            },
-            shareOptions: {
-                title: "Hub Central",
-                layerId: "shareOptionsLayer",
-                basePath: "https://customizer.diemgaming.com.ar/xbox/share-options",
-                previewImage: "front.png",
-                colors: [
-                    { name: "Default", color: "default", price: 0, type: "mate" },
-                    { name: "Negro", color: "negro", price: 8000, type: "mate" },
-                    { name: "Rojo", color: "rojo", price: 8000, type: "mate" },
-                    { name: "Azul", color: "azul", price: 8000, type: "mate" },
-                    { name: "Gris", color: "gris", price: 8000, type: "mate" },
-                    { name: "Blanco", color: "blanco", price: 8000, type: "mate" }
+                    { name: "Default", color: "default", price: 0, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Light Violet", color: "light-violet", price: 8990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Heaven Blue", color: "heaven-blue", price: 8990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Cherry Blossoms Pink", color: "cherry-blossoms-pink", price: 8990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "New Hope Gray", color: "new-hope-gray", price: 8990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Passion Red", color: "passion-red", price: 8990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "White", color: "white", price: 8990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Lime Green", color: "lime-green", price: 8990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Black", color: "black", price: 8990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Matte UV Dark Purple", color: "matte-uv-dark-purple", price: 9990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chameleon Green Purple", color: "glossy-chameleon-green-purple", price: 9990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chameleon Blue Purple", color: "glossy-chameleon-blue-purple", price: 9990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Clear Green", color: "clear-green", price: 9990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glow in Dark Green", color: "glow-in-dark-green", price: 9990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Vampire Red", color: "vampire-red", price: 9990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chrome Red", color: "glossy-chrome-red", price: 9990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chrome Silver", color: "glossy-chrome-silver", price: 9990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chrome Gold", color: "glossy-chrome-gold", price: 9990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Rojo", color: "rojo", price: 5000, type: "mate", typeLabel: "Mate" },
+                    { name: "Azul", color: "azul", price: 5000, type: "mate", typeLabel: "Mate" },
+                    { name: "Verde", color: "verde", price: 5000, type: "mate", typeLabel: "Mate" },
+                    { name: "Rosa", color: "rosa", price: 5000, type: "mate", typeLabel: "Mate" },
+                    { name: "Amarillo", color: "amarillo", price: 5000, type: "mate", typeLabel: "Mate" }
                 ]
             },
             dpad: {
@@ -198,46 +208,198 @@ const controllerModels = {
                 layerId: "dPadLayer",
                 basePath: "https://customizer.diemgaming.com.ar/xbox/d-pad",
                 previewImage: "front.png",
+                tintSource: { type: "mate", color: "blanco" },
                 colors: [
-                    { name: "Default", color: "default", price: 0, type: "mate" },
-                    { name: "Rojo", color: "rojo", price: 5000, type: "mate" },
-                    { name: "Azul", color: "azul", price: 5000, type: "mate" },
-                    { name: "Verde", color: "verde", price: 5000, type: "mate" },
-                    { name: "Blanco", color: "blanco", price: 5000, type: "mate" }
+                    { name: "Default", color: "default", price: 0, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Light Violet", color: "light-violet", price: 4990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Heaven Blue", color: "heaven-blue", price: 4990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Cherry Blossoms Pink", color: "cherry-blossoms-pink", price: 4990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "New Hope Gray", color: "new-hope-gray", price: 4990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Passion Red", color: "passion-red", price: 4990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "White", color: "white", price: 4990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Lime Green", color: "lime-green", price: 4990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Black", color: "black", price: 4990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Matte UV Dark Purple", color: "matte-uv-dark-purple", price: 5990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chameleon Green Purple", color: "glossy-chameleon-green-purple", price: 5990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chameleon Blue Purple", color: "glossy-chameleon-blue-purple", price: 5990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Clear Green", color: "clear-green", price: 5990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glow in Dark Green", color: "glow-in-dark-green", price: 5990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Vampire Red", color: "vampire-red", price: 5990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chrome Red", color: "glossy-chrome-red", price: 5990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chrome Silver", color: "glossy-chrome-silver", price: 5990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chrome Gold", color: "glossy-chrome-gold", price: 5990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Rojo", color: "rojo", price: 5000, type: "mate", typeLabel: "Mate" },
+                    { name: "Azul", color: "azul", price: 5000, type: "mate", typeLabel: "Mate" },
+                    { name: "Verde", color: "verde", price: 5000, type: "mate", typeLabel: "Mate" },
+                    { name: "Blanco", color: "blanco", price: 5000, type: "mate", typeLabel: "Mate" }
+                ]
+            },
+            menuButtons: {
+                title: "Menu Buttons",
+                layerId: "shareOptionsLayer",
+                basePath: "https://customizer.diemgaming.com.ar/xbox/share-options",
+                previewImage: "front.png",
+                tintSource: { type: "mate", color: "blanco" },
+                colors: [
+                    { name: "Default", color: "default", price: 0, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Light Violet", color: "light-violet", price: 4990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Heaven Blue", color: "heaven-blue", price: 4990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Cherry Blossoms Pink", color: "cherry-blossoms-pink", price: 4990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "New Hope Gray", color: "new-hope-gray", price: 4990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Passion Red", color: "passion-red", price: 4990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "White", color: "white", price: 4990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Lime Green", color: "lime-green", price: 4990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Black", color: "black", price: 4990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Matte UV Dark Purple", color: "matte-uv-dark-purple", price: 5990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chameleon Green Purple", color: "glossy-chameleon-green-purple", price: 5990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chameleon Blue Purple", color: "glossy-chameleon-blue-purple", price: 5990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Clear Green", color: "clear-green", price: 5990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glow in Dark Green", color: "glow-in-dark-green", price: 5990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Vampire Red", color: "vampire-red", price: 5990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chrome Red", color: "glossy-chrome-red", price: 5990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chrome Silver", color: "glossy-chrome-silver", price: 5990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chrome Gold", color: "glossy-chrome-gold", price: 5990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Negro", color: "negro", price: 8000, type: "mate", typeLabel: "Hub Central - Mate" },
+                    { name: "Rojo", color: "rojo", price: 8000, type: "mate", typeLabel: "Hub Central - Mate" },
+                    { name: "Azul", color: "azul", price: 8000, type: "mate", typeLabel: "Hub Central - Mate" },
+                    { name: "Gris", color: "gris", price: 8000, type: "mate", typeLabel: "Hub Central - Mate" },
+                    { name: "Blanco", color: "blanco", price: 8000, type: "mate", typeLabel: "Hub Central - Mate" }
+                ]
+            },
+            guideBar: {
+                title: "Middle Bar / Guide LED",
+                colors: [
+                    { name: "Default", color: "default", price: 0, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Light Violet", color: "light-violet", price: 2990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Heaven Blue", color: "heaven-blue", price: 2990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Cherry Blossoms Pink", color: "cherry-blossoms-pink", price: 2990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "New Hope Gray", color: "new-hope-gray", price: 2990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Passion Red", color: "passion-red", price: 2990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "White", color: "white", price: 2990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Lime Green", color: "lime-green", price: 2990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Black", color: "black", price: 2990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Matte UV Dark Purple", color: "matte-uv-dark-purple", price: 3990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chameleon Green Purple", color: "glossy-chameleon-green-purple", price: 3990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chameleon Blue Purple", color: "glossy-chameleon-blue-purple", price: 3990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Clear Green", color: "clear-green", price: 3990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glow in Dark Green", color: "glow-in-dark-green", price: 3990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Vampire Red", color: "vampire-red", price: 3990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chrome Red", color: "glossy-chrome-red", price: 3990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chrome Silver", color: "glossy-chrome-silver", price: 3990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chrome Gold", color: "glossy-chrome-gold", price: 3990, type: "special", typeLabel: "Special Finishes" }
+                ]
+            },
+            shareButton: {
+                title: "Share Button",
+                colors: [
+                    { name: "Default", color: "default", price: 0, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Light Violet", color: "light-violet", price: 2990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Heaven Blue", color: "heaven-blue", price: 2990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Cherry Blossoms Pink", color: "cherry-blossoms-pink", price: 2990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "New Hope Gray", color: "new-hope-gray", price: 2990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Passion Red", color: "passion-red", price: 2990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "White", color: "white", price: 2990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Lime Green", color: "lime-green", price: 2990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Black", color: "black", price: 2990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Matte UV Dark Purple", color: "matte-uv-dark-purple", price: 3990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chameleon Green Purple", color: "glossy-chameleon-green-purple", price: 3990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chameleon Blue Purple", color: "glossy-chameleon-blue-purple", price: 3990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Clear Green", color: "clear-green", price: 3990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glow in Dark Green", color: "glow-in-dark-green", price: 3990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Vampire Red", color: "vampire-red", price: 3990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chrome Red", color: "glossy-chrome-red", price: 3990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chrome Silver", color: "glossy-chrome-silver", price: 3990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chrome Gold", color: "glossy-chrome-gold", price: 3990, type: "special", typeLabel: "Special Finishes" }
                 ]
             },
             bumpers: {
-                title: "Bumpers + Triggers",
+                title: "Bumpers (LB / RB)",
                 layerId: "bumpersLayer",
                 basePath: "https://customizer.diemgaming.com.ar/xbox/bumpers",
                 previewImage: "front.png",
                 variant: "front",
+                tintSource: { type: "mate", color: "blanco" },
                 colors: [
-                    { name: "Default", color: "default", price: 0, type: "mate" },
-                    { name: "Negro", color: "negro", price: 8000, type: "mate" },
-                    { name: "Rojo", color: "rojo", price: 8000, type: "mate" },
-                    { name: "Azul", color: "azul", price: 8000, type: "mate" },
-                    { name: "Verde", color: "verde", price: 8000, type: "mate" },
-                    { name: "Naranja", color: "naranja", price: 8000, type: "mate" },
-                    { name: "Blanco", color: "blanco", price: 8000, type: "mate" }
+                    { name: "Default", color: "default", price: 0, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "White", color: "white", price: 7990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Black", color: "black", price: 7990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "New Hope Gray", color: "new-hope-gray", price: 7990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Heaven Blue", color: "heaven-blue", price: 7990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Light Violet", color: "light-violet", price: 7990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Cherry Blossoms Pink", color: "cherry-blossoms-pink", price: 7990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Passion Red", color: "passion-red", price: 7990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Vampire Red", color: "vampire-red", price: 7990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Lime Green", color: "lime-green", price: 7990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Matte UV Dark Purple", color: "matte-uv-dark-purple", price: 7990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chameleon Blue Purple", color: "glossy-chameleon-blue-purple", price: 7990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chameleon Green Purple", color: "glossy-chameleon-green-purple", price: 7990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Clear Green", color: "clear-green", price: 7990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glow in Dark Green", color: "glow-in-dark-green", price: 7990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chrome Red", color: "glossy-chrome-red", price: 7990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chrome Silver", color: "glossy-chrome-silver", price: 7990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chrome Gold", color: "glossy-chrome-gold", price: 7990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Negro", color: "negro", price: 8000, type: "mate", typeLabel: "Bumpers + Triggers - Mate" },
+                    { name: "Rojo", color: "rojo", price: 8000, type: "mate", typeLabel: "Bumpers + Triggers - Mate" },
+                    { name: "Azul", color: "azul", price: 8000, type: "mate", typeLabel: "Bumpers + Triggers - Mate" },
+                    { name: "Verde", color: "verde", price: 8000, type: "mate", typeLabel: "Bumpers + Triggers - Mate" },
+                    { name: "Naranja", color: "naranja", price: 8000, type: "mate", typeLabel: "Bumpers + Triggers - Mate" },
+                    { name: "Blanco", color: "blanco", price: 8000, type: "mate", typeLabel: "Bumpers + Triggers - Mate" }
+                ]
+            },
+            triggers: {
+                title: "Triggers (LT / RT)",
+                colors: [
+                    { name: "Default", color: "default", price: 0, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "White", color: "white", price: 8990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Black", color: "black", price: 8990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "New Hope Gray", color: "new-hope-gray", price: 8990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Heaven Blue", color: "heaven-blue", price: 8990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Light Violet", color: "light-violet", price: 8990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Cherry Blossoms Pink", color: "cherry-blossoms-pink", price: 8990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Passion Red", color: "passion-red", price: 8990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Vampire Red", color: "vampire-red", price: 8990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Lime Green", color: "lime-green", price: 8990, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Matte UV Dark Purple", color: "matte-uv-dark-purple", price: 8990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chameleon Blue Purple", color: "glossy-chameleon-blue-purple", price: 8990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chameleon Green Purple", color: "glossy-chameleon-green-purple", price: 8990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Clear Green", color: "clear-green", price: 8990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glow in Dark Green", color: "glow-in-dark-green", price: 8990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chrome Red", color: "glossy-chrome-red", price: 8990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chrome Silver", color: "glossy-chrome-silver", price: 8990, type: "special", typeLabel: "Special Finishes" },
+                    { name: "Glossy Chrome Gold", color: "glossy-chrome-gold", price: 8990, type: "special", typeLabel: "Special Finishes" }
                 ]
             },
             sticks: {
-                title: "Sticks",
+                title: "Thumbsticks",
                 layerId: "sticksLayer",
                 basePath: "https://customizer.diemgaming.com.ar/xbox/sticks",
                 previewImage: "front.png",
+                tintSource: { type: "mate", color: "blanco" },
                 colors: [
-                    { name: "Default", color: "default", price: 0, type: "mate" },
-                    { name: "Negro", color: "negro", price: 8000, type: "mate" },
-                    { name: "Azul Mar Claro", color: "azul-mar-claro", price: 8000, type: "mate" },
-                    { name: "Azul", color: "azul", price: 8000, type: "mate" },
-                    { name: "Rojo", color: "rojo", price: 8000, type: "mate" },
-                    { name: "Naranja Fluor", color: "naranja-fluor", price: 8000, type: "mate" },
-                    { name: "Rosa", color: "rosa", price: 8000, type: "mate" },
-                    { name: "Violeta", color: "violeta", price: 8000, type: "mate" },
-                    { name: "Blanco", color: "blanco", price: 8000, type: "mate" },
-                    { name: "Amarillo", color: "amarillo", price: 8000, type: "mate" }
+                    { name: "Default", color: "default", price: 0, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "Black", color: "black", price: 6990, type: "standard", typeLabel: "Standard Colors - $6.99" },
+                    { name: "White", color: "white", price: 6990, type: "standard", typeLabel: "Standard Colors - $6.99" },
+                    { name: "Cherry Blossoms Pink", color: "cherry-blossoms-pink", price: 6990, type: "standard", typeLabel: "Standard Colors - $6.99" },
+                    { name: "Heaven Blue", color: "heaven-blue", price: 6990, type: "standard", typeLabel: "Standard Colors - $6.99" },
+                    { name: "Deep Blue", color: "deep-blue", price: 6990, type: "standard", typeLabel: "Standard Colors - $6.99" },
+                    { name: "Carmine Red", color: "carmine-red", price: 6990, type: "standard", typeLabel: "Standard Colors - $6.99" },
+                    { name: "Dark Purple", color: "dark-purple", price: 6990, type: "standard", typeLabel: "Standard Colors - $6.99" },
+                    { name: "Caution Yellow", color: "caution-yellow", price: 6990, type: "standard", typeLabel: "Standard Colors - $6.99" },
+                    { name: "Bright Orange", color: "bright-orange", price: 6990, type: "standard", typeLabel: "Standard Colors - $6.99" },
+                    { name: "Lime Green", color: "lime-green", price: 6990, type: "standard", typeLabel: "Standard Colors - $6.99" },
+                    { name: "New Hope Gray", color: "new-hope-gray", price: 6990, type: "standard", typeLabel: "Standard Colors - $6.99" },
+                    { name: "Green Metal", color: "green-metal", price: 10990, type: "metal", typeLabel: "Metal Colors - $10.99" },
+                    { name: "Purple Metal", color: "purple-metal", price: 10990, type: "metal", typeLabel: "Metal Colors - $10.99" },
+                    { name: "Blue Metal", color: "blue-metal", price: 10990, type: "metal", typeLabel: "Metal Colors - $10.99" },
+                    { name: "Negro", color: "negro", price: 8000, type: "mate", typeLabel: "Mate" },
+                    { name: "Azul Mar Claro", color: "azul-mar-claro", price: 8000, type: "mate", typeLabel: "Mate" },
+                    { name: "Azul", color: "azul", price: 8000, type: "mate", typeLabel: "Mate" },
+                    { name: "Rojo", color: "rojo", price: 8000, type: "mate", typeLabel: "Mate" },
+                    { name: "Naranja Fluor", color: "naranja-fluor", price: 8000, type: "mate", typeLabel: "Mate" },
+                    { name: "Rosa", color: "rosa", price: 8000, type: "mate", typeLabel: "Mate" },
+                    { name: "Violeta", color: "violeta", price: 8000, type: "mate", typeLabel: "Mate" },
+                    { name: "Blanco", color: "blanco", price: 8000, type: "mate", typeLabel: "Mate" },
+                    { name: "Amarillo", color: "amarillo", price: 8000, type: "mate", typeLabel: "Mate" }
                 ]
             },
             backShell: {
@@ -246,13 +408,26 @@ const controllerModels = {
                 side: "back",
                 basePath: "https://customizer.diemgaming.com.ar/xbox/back-shell",
                 previewImage: "back.png",
+                tintSource: { type: "texturas", color: "blanco" },
                 colors: [
-                    { name: "Default", color: "default", price: 0, type: "texturas", typeLabel: "Grip Antideslizante" },
+                    { name: "Default", color: "default", price: 0, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "White", color: "white", price: 16990, type: "standard", typeLabel: "Back Shell + Battery Cover" },
+                    { name: "Soft Touch Black", color: "soft-touch-black", price: 16990, type: "standard", typeLabel: "Back Shell + Battery Cover" },
                     { name: "Azul", color: "azul", price: 19990, type: "texturas", typeLabel: "Grip Antideslizante" },
                     { name: "Rojo", color: "rojo", price: 19990, type: "texturas", typeLabel: "Grip Antideslizante" },
                     { name: "Verde", color: "verde", price: 19990, type: "texturas", typeLabel: "Grip Antideslizante" },
                     { name: "Negro", color: "negro", price: 19990, type: "texturas", typeLabel: "Grip Antideslizante" },
                     { name: "Blanco", color: "blanco", price: 19990, type: "texturas", typeLabel: "Grip Antideslizante" }
+                ]
+            },
+            sideRails: {
+                title: "Side Rails",
+                side: "back",
+                colors: [
+                    { name: "Default", color: "default", price: 0, type: "standard", typeLabel: "Standard Colors" },
+                    { name: "White", color: "white", price: 12990, type: "standard", typeLabel: "Side Rails" },
+                    { name: "Soft Touch Black", color: "soft-touch-black", price: 12990, type: "standard", typeLabel: "Side Rails" },
+                    { name: "Rubberized Black", color: "rubberized-black", price: 15990, type: "standard", typeLabel: "Side Rails" }
                 ]
             },
             digitalTriggers: {
@@ -299,6 +474,34 @@ const controllerModels = {
 };
 
 const colorSwatches = {
+    'light-violet': '#b39ddb',
+    'heaven-blue': '#4fc3f7',
+    'cherry-blossoms-pink': '#f8bbd0',
+    'new-hope-gray': '#9e9e9e',
+    'passion-red': '#e53935',
+    'white': '#f5f7fa',
+    'black': '#111111',
+    'lime-green': '#9ccc65',
+    'deep-blue': '#1a3fa8',
+    'carmine-red': '#b71c1c',
+    'dark-purple': '#4a148c',
+    'caution-yellow': '#fdd835',
+    'neon-green': '#76ff03',
+    'vampire-red': '#8b0000',
+    'soft-touch-black': '#1a1a1a',
+    'rubberized-black': 'repeating-linear-gradient(45deg, #111 0 3px, #2a2a2a 3px 6px)',
+    'matte-uv-dark-purple': '#5e35b1',
+    'glossy-chameleon-green-purple': 'linear-gradient(135deg, #00c853 0%, #7b1fa2 100%)',
+    'glossy-chameleon-blue-purple': 'linear-gradient(135deg, #2962ff 0%, #9c27b0 100%)',
+    'chameleon-blue-purple': 'linear-gradient(135deg, #2962ff 0%, #9c27b0 100%)',
+    'clear-green': 'rgba(76, 175, 80, 0.55)',
+    'glow-in-dark-green': '#b2ff59',
+    'glossy-chrome-red': 'linear-gradient(135deg, #ff5252 0%, #8b0000 50%, #ff8a80 100%)',
+    'glossy-chrome-silver': 'linear-gradient(135deg, #f5f5f5 0%, #9e9e9e 50%, #e0e0e0 100%)',
+    'glossy-chrome-gold': 'linear-gradient(135deg, #ffe082 0%, #c49000 50%, #ffd54f 100%)',
+    'green-metal': 'linear-gradient(135deg, #a5d6a7 0%, #2e7d32 100%)',
+    'purple-metal': 'linear-gradient(135deg, #ce93d8 0%, #6a1b9a 100%)',
+    'blue-metal': 'linear-gradient(135deg, #90caf9 0%, #1565c0 100%)',
     'default': '#f5f7fa',
     'negro': '#111111',
     'rojo': '#d32f2f',
@@ -413,12 +616,16 @@ function generateXboxUI() {
         const btn = document.createElement('button');
         btn.className = `tab-btn ${index === 0 ? 'active' : ''}`;
         btn.dataset.tab = part;
-        btn.innerHTML = `<img src="${partConfig.basePath}/${partConfig.previewImage || 'front.png'}" alt="${partConfig.title}" onerror="this.style.display='none'">`;
+        btn.title = partConfig.title;
+        btn.innerHTML = partConfig.basePath && partConfig.previewImage
+            ? `<img src="${partConfig.basePath}/${partConfig.previewImage}" alt="${partConfig.title}" onerror="this.outerHTML='<span class=&quot;tab-text&quot;>'+this.alt+'</span>'">`
+            : `<span class="tab-text">${partConfig.title}</span>`;
         tabsNav.appendChild(btn);
     });
 
     parts.forEach(part => {
         const partConfig = controllerParts[part];
+        if (!partConfig.layerId || document.getElementById(partConfig.layerId)) return;
         const img = document.createElement('img');
         img.id = partConfig.layerId;
         img.src = '';
@@ -513,6 +720,9 @@ function createColorButton(color, part, partConfig) {
 }
 
 function getImageUrl(partConfig, color, layer) {
+    if (needsTint(partConfig, color)) {
+        color = partConfig.tintSource;
+    }
     if (layer && layer.layerId && color.images && color.images[layer.layerId]) {
         return color.images[layer.layerId];
     }
@@ -545,6 +755,67 @@ function selectColor(part, color, price) {
     }
 }
 
+// ---- Colores nuevos sin imagen propia: se tiñe la imagen clara de la pieza con un filtro SVG ----
+const NATIVE_IMAGE_TYPES = ['mate', 'texturas'];
+
+function needsTint(partConfig, color) {
+    return !!(partConfig.tintSource && color && color.color !== 'default'
+        && !color.image && !color.images && !NATIVE_IMAGE_TYPES.includes(color.type));
+}
+
+function parseSwatch(value) {
+    const hex = value.match(/#([0-9a-f]{6}|[0-9a-f]{3})\b/i);
+    if (hex) {
+        let h = hex[1];
+        if (h.length === 3) h = h.split('').map(ch => ch + ch).join('');
+        return { r: parseInt(h.slice(0, 2), 16) / 255, g: parseInt(h.slice(2, 4), 16) / 255, b: parseInt(h.slice(4, 6), 16) / 255, a: 1 };
+    }
+    const rgba = value.match(/rgba?\(([^)]+)\)/i);
+    if (rgba) {
+        const [r, g, b, a] = rgba[1].split(',').map(v => parseFloat(v));
+        return { r: r / 255, g: g / 255, b: b / 255, a: isNaN(a) ? 1 : a };
+    }
+    return { r: 1, g: 1, b: 1, a: 1 };
+}
+
+function ensureTintFilter(color) {
+    const id = `tint-${color.color}`;
+    if (document.getElementById(id)) return id;
+
+    let svg = document.getElementById('tintFilters');
+    if (!svg) {
+        svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.id = 'tintFilters';
+        svg.setAttribute('width', '0');
+        svg.setAttribute('height', '0');
+        svg.style.position = 'absolute';
+        document.body.appendChild(svg);
+    }
+
+    const parsed = parseSwatch(getSwatchColor(color));
+    // Piso mínimo para que los colores muy oscuros (negro) conserven las sombras de la pieza
+    const lift = c => Math.max(c, 0.14);
+    const r = lift(parsed.r), g = lift(parsed.g), b = lift(parsed.b), a = parsed.a;
+    const gain = 1.15; // compensa que la imagen base no es blanco puro
+    const row = c => `${(c * 0.2126 * gain).toFixed(4)} ${(c * 0.7152 * gain).toFixed(4)} ${(c * 0.0722 * gain).toFixed(4)} 0 0`;
+    const filter = document.createElementNS('http://www.w3.org/2000/svg', 'filter');
+    filter.id = id;
+    filter.setAttribute('color-interpolation-filters', 'sRGB');
+    filter.innerHTML = `<feColorMatrix type="matrix" values="${row(r)} ${row(g)} ${row(b)} 0 0 0 ${a} 0"/>`;
+    svg.appendChild(filter);
+    return id;
+}
+
+function applyTint(el, partConfig, color) {
+    if (needsTint(partConfig, color)) {
+        const id = ensureTintFilter(color);
+        const glossy = /chrome|glossy|metal/.test(color.color) ? ' contrast(1.25) saturate(1.2)' : '';
+        el.style.filter = `url(#${id})${glossy}`;
+    } else {
+        el.style.filter = '';
+    }
+}
+
 function updateController() {
     Object.keys(selectedColors).forEach(part => {
         const colorObj = selectedColors[part];
@@ -570,6 +841,7 @@ function updateController() {
 
             const imageUrl = getImageUrl(partConfig, colorObj, layer);
             el.src = imageUrl;
+            applyTint(el, partConfig, colorObj);
 
             if (colorObj.color !== 'default' || colorObj.price > 0) {
                 el.style.display = 'block';
@@ -592,6 +864,11 @@ function updatePrice() {
     const fullCustom = Object.keys(selectedColors).every(part => selectedColors[part].color !== 'default');
     totalPrice = orderTypes[selectedOrderType] + additionalPrice;
     if (fullCustom) totalPrice = Math.round(totalPrice * 0.8);
+
+    // Sumar reparación de drift + adicionales (sin descuento)
+    if (typeof getRepairSelection === 'function') {
+        totalPrice += getRepairSelection().total;
+    }
 
     totalPriceElement.textContent = `$ ${(totalPrice / 1000).toFixed(2)}`;
 

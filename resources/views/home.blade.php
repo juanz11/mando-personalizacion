@@ -21,6 +21,7 @@
                 <a href="#inicio" data-i18n="home_nav_inicio">Inicio</a>
                 <a href="#plataformas" data-i18n="home_nav_personalize">Personalizar</a>
                 <a href="#features" data-i18n="home_nav_features">Características</a>
+                <a href="{{ route('repair') }}" data-i18n="home_nav_repair">Reparación</a>
                 <a href="/ps5" class="btn btn-primary" style="padding: 10px 24px;" data-i18n="home_nav_cta">Personalizar Ahora</a>
                 @if(auth()->check())
                     @if(auth()->user()->isAdmin())
@@ -318,6 +319,7 @@ Tel: 0251-110421 / 0412-7141909</code>
             es: {
                 home_nav_inicio: 'Inicio',
                 home_nav_personalize: 'Personalizar',
+                home_nav_repair: 'Reparación',
                 home_nav_features: 'Características',
                 home_nav_cta: 'Personalizar Ahora',
                 home_nav_orders: 'Mis Órdenes',
@@ -386,6 +388,7 @@ Tel: 0251-110421 / 0412-7141909</code>
             en: {
                 home_nav_inicio: 'Home',
                 home_nav_personalize: 'Customize',
+                home_nav_repair: 'Repair',
                 home_nav_features: 'Features',
                 home_nav_cta: 'Customize Now',
                 home_nav_orders: 'My Orders',
