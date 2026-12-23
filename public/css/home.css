@@ -829,3 +829,62 @@ section {
 .footer-bottom strong {
     color: #9aa0aa;
 }
+
+/* Xbox: al pasar el mouse, tapa el mando y el logo viejos del fondo (bannercompleto.png)
+   para que no se vean detrás del mando nuevo */
+.pb-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 45% 46% at 50% 62%, #030603 0%, #030603 84%, rgba(3, 6, 3, 0) 100%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+}
+.pb-right:hover::before,
+.pb-right:focus-visible::before {
+    opacity: 1;
+}
+.pb-right:hover .pb-controller,
+.pb-right:focus-visible .pb-controller {
+    filter: drop-shadow(0 0 28px rgba(46, 220, 70, 0.55));
+}
+.pb-right:hover .pb-logo,
+.pb-right:focus-visible .pb-logo {
+    filter: drop-shadow(0 0 18px rgba(46, 220, 70, 0.6));
+}
+@media (max-width: 768px) {
+    .pb-right::before { display: none; }
+}
+
+/* PS5: alinear mando y logo nuevos con los del fondo y tapar los viejos al pasar el mouse */
+.pb-left .pb-controller {
+    left: 16.5%;
+    top: 32%;
+    width: 60%;
+}
+.pb-left .pb-logo {
+    left: 32.6%;
+    top: 69%;
+    width: 28.5%;
+}
+.pb-left::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 44% 46% at 47% 63%, #03030a 0%, #03030a 84%, rgba(3, 3, 10, 0) 100%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+}
+.pb-left:hover::before,
+.pb-left:focus-visible::before {
+    opacity: 1;
+}
+.pb-left:hover .pb-logo,
+.pb-left:focus-visible .pb-logo {
+    filter: drop-shadow(0 0 18px rgba(88, 101, 242, 0.6));
+}
+@media (max-width: 768px) {
+    .pb-left::before { display: none; }
+}

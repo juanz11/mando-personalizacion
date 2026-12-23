@@ -39,6 +39,21 @@
         .addon-price { font-weight: 700; color: #fff; white-space: nowrap; }
         .addon-row input { width: 20px; height: 20px; accent-color: #4ade80; flex: 0 0 auto; cursor: pointer; }
         .tab-btn .tab-text { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; font-size: 0.62rem; font-weight: 600; line-height: 1.15; text-align: center; color: #cfd3da; }
+        .controller-display { position: relative; }
+        .kit-preview { position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; background: #f7f7f7; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.45); }
+        .kit-preview[hidden] { display: none; }
+        .kit-preview img { width: 100%; height: 100%; object-fit: contain; }
+        .kit-preview-label { position: absolute; left: 16px; bottom: 14px; padding: 6px 12px; border-radius: 999px; background: #111; color: #fff; font-size: 0.78rem; font-weight: 600; }
+        .kit-preview-close { position: absolute; top: 10px; right: 12px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: #111; color: #fff; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+        .kit-colors { display: flex; gap: 8px; margin-top: 8px; }
+        .kit-color { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 6px; border: 1px solid #3a3d44; border-radius: 999px; font-size: 0.75rem; color: #cfd3da; cursor: pointer; }
+        .kit-color input { position: absolute; opacity: 0; pointer-events: none; }
+        .kit-color:has(input:checked) { border-color: #4ade80; color: #fff; }
+        .kit-dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid #6b7280; }
+        .kit-dot-black { background: #111; }
+        .kit-dot-white { background: #f5f5f5; }
+        .kit-thumb { flex: 0 0 auto; width: 56px; height: 40px; padding: 0; border: 1px solid #3a3d44; border-radius: 8px; background: #f7f7f7; overflow: hidden; cursor: zoom-in; }
+        .kit-thumb img { width: 100%; height: 100%; object-fit: cover; }
         .order-type-btn.active {
             border-color: #4ade80 !important;
             box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.2);
@@ -153,6 +168,13 @@
                             <img id="halfEffectLayer" src="" alt="Half Effect" class="controller-layer color-layer" style="display: none;">
                             <img id="paddlesLayer" src="" alt="Paddles" class="controller-layer color-layer" style="display: none;">
                         </div>
+                    </div>
+
+                    <!-- Vista del 4 Back Buttons Kit (se muestra al marcarlo) -->
+                    <div class="kit-preview" id="kitPreview" hidden>
+                        <img id="kitPreviewImg" src="{{ asset('back-kits/' . $model . '-black.jpg') }}" data-base="{{ asset('back-kits/' . $model) }}" alt="4 Back Buttons Kit">
+                        <span class="kit-preview-label" data-i18n="custom_kit_preview">4 Back Buttons Kit · vista trasera</span>
+                        <button type="button" class="kit-preview-close" id="kitPreviewClose" aria-label="Cerrar">&times;</button>
                     </div>
                 </div>
                 
@@ -292,9 +314,16 @@ Tel: 0251-110421 / 0412-7141909
                         <span class="addon-info">
                             <strong data-i18n="custom_mod_back">4 Back Buttons Kit</strong>
                             <small data-i18n="custom_mod_back_desc">Incluye carcasa compatible y grips.</small>
+                            <span class="kit-colors" role="radiogroup" aria-label="Color del kit">
+                                <label class="kit-color"><input type="radio" name="back_kit_color" value="black" data-label="Black" checked><span class="kit-dot kit-dot-black"></span><span data-i18n="custom_kit_black">Negro</span></label>
+                                <label class="kit-color"><input type="radio" name="back_kit_color" value="white" data-label="White"><span class="kit-dot kit-dot-white"></span><span data-i18n="custom_kit_white">Blanco</span></label>
+                            </span>
                         </span>
+                        <button type="button" class="kit-thumb" id="kitThumb" title="Ver el kit">
+                            <img id="kitThumbImg" src="{{ asset('back-kits/' . $model . '-black.jpg') }}" alt="">
+                        </button>
                         <span class="addon-price">+$70.00</span>
-                        <input type="checkbox" data-repair-price="70000" onchange="updateRepairTotal()">
+                        <input type="checkbox" id="backKitCheckbox" data-repair-price="70000" onchange="updateRepairTotal()">
                     </label>
                 </div>
 
@@ -417,6 +446,9 @@ Tel: 0251-110421 / 0412-7141909
                     custom_modal_success_title: '¡Pedido recibido!',
                     custom_modal_close: 'Cerrar',
                     custom_sec_cosmetics: 'Cosméticos',
+                    custom_kit_preview: '4 Back Buttons Kit · vista trasera',
+                    custom_kit_black: 'Negro',
+                    custom_kit_white: 'Blanco',
                     custom_nav_repair: 'REPARACIÓN',
                     custom_repair_link: '¿Solo querés reparar tu control (drift)? Andá a Reparación →',
                     custom_mod_remap: 'Rear Button Remap Kit',
@@ -464,6 +496,9 @@ Tel: 0251-110421 / 0412-7141909
                     custom_modal_success_title: 'Order received!',
                     custom_modal_close: 'Close',
                     custom_sec_cosmetics: 'Cosmetics',
+                    custom_kit_preview: '4 Back Buttons Kit · back view',
+                    custom_kit_black: 'Black',
+                    custom_kit_white: 'White',
                     custom_nav_repair: 'REPAIR',
                     custom_repair_link: 'Just need to fix your controller (stick drift)? Go to Repair →',
                     custom_mod_remap: 'Rear Button Remap Kit',
@@ -553,7 +588,11 @@ Tel: 0251-110421 / 0412-7141909
                 total += parseInt(el.dataset.repairPrice) || 0;
                 const label = el.closest('label');
                 const nameEl = label ? (label.querySelector('.addon-info strong') || label.querySelector('span')) : null;
-                const name = nameEl ? nameEl.textContent.trim() : el.value;
+                let name = nameEl ? nameEl.textContent.trim() : el.value;
+                if (el.id === 'backKitCheckbox') {
+                    const kitColor = document.querySelector('input[name="back_kit_color"]:checked');
+                    if (kitColor) name += ` - ${kitColor.dataset.label}`;
+                }
                 items.push(name);
             });
             return { total, items };
@@ -568,6 +607,36 @@ Tel: 0251-110421 / 0412-7141909
                     panel.hidden = panel.dataset.sectionPanel !== tab.dataset.section;
                 });
             }));
+        });
+
+        // 4 Back Buttons Kit: mostrar la vista trasera del kit al marcarlo o al tocar la miniatura
+        document.addEventListener('DOMContentLoaded', () => {
+            const preview = document.getElementById('kitPreview');
+            const checkbox = document.getElementById('backKitCheckbox');
+            const thumb = document.getElementById('kitThumb');
+            const close = document.getElementById('kitPreviewClose');
+            if (!preview) return;
+            const show = () => { preview.hidden = false; if (window.innerWidth <= 992) preview.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+            if (checkbox) checkbox.addEventListener('change', () => { if (checkbox.checked) show(); else preview.hidden = true; });
+            if (thumb) thumb.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); show(); });
+            if (close) close.addEventListener('click', () => { preview.hidden = true; });
+            const previewImg = document.getElementById('kitPreviewImg');
+            const thumbImg = document.getElementById('kitThumbImg');
+            document.querySelectorAll('input[name="back_kit_color"]').forEach(radio => {
+                radio.addEventListener('change', () => {
+                    const src = `${previewImg.dataset.base}-${radio.value}.jpg`;
+                    previewImg.src = src;
+                    if (thumbImg) thumbImg.src = src;
+                    // Elegir un color marca el kit automáticamente
+                    if (checkbox && !checkbox.checked) {
+                        checkbox.checked = true;
+                        updateRepairTotal();
+                    }
+                    show();
+                });
+            });
+            // Al cambiar cualquier color del mando, volver a mostrar el mando
+            document.addEventListener('click', (e) => { if (e.target.closest('.color-btn, .tab-btn')) preview.hidden = true; });
         });
 
         function updateRepairTotal() {
