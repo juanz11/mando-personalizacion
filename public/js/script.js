@@ -778,8 +778,10 @@ function selectColor(part, color, price) {
 const NATIVE_IMAGE_TYPES = ['mate', 'texturas'];
 
 function usesLocalLayer(partConfig, color) {
+    // Todos los colores lisos (catálogo nuevo y mate) usan las capas propias;
+    // las texturas siguen usando sus imágenes originales
     return !!(partConfig.localLayers && color && color.color !== 'default'
-        && !color.image && !color.images && !NATIVE_IMAGE_TYPES.includes(color.type));
+        && !color.image && !color.images && color.type !== 'texturas');
 }
 
 function needsTint(partConfig, color) {
