@@ -877,6 +877,8 @@ function updateController() {
             }
         });
     });
+    // 4 Back Buttons Kit sobre la vista trasera (definido en customizer.blade.php)
+    if (typeof refreshKitLayer === 'function') refreshKitLayer();
 }
 
 function updatePrice() {

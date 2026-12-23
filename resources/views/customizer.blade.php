@@ -40,11 +40,12 @@
         .addon-row input { width: 20px; height: 20px; accent-color: #4ade80; flex: 0 0 auto; cursor: pointer; }
         .tab-btn .tab-text { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; font-size: 0.62rem; font-weight: 600; line-height: 1.15; text-align: center; color: #cfd3da; }
         .controller-display { position: relative; }
-        .kit-preview { position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; background: #f7f7f7; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.45); }
+        .kit-preview { position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; background: radial-gradient(ellipse at center, #16181d 0%, #0b0c0f 75%); border-radius: 18px; overflow: hidden; }
         .kit-preview[hidden] { display: none; }
-        .kit-preview img { width: 100%; height: 100%; object-fit: contain; }
-        .kit-preview-label { position: absolute; left: 16px; bottom: 14px; padding: 6px 12px; border-radius: 999px; background: #111; color: #fff; font-size: 0.78rem; font-weight: 600; }
-        .kit-preview-close { position: absolute; top: 10px; right: 12px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: #111; color: #fff; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+        .kit-preview img { width: 88%; height: 88%; object-fit: contain; filter: drop-shadow(0 18px 30px rgba(0,0,0,0.6)); }
+        .kit-preview-label { position: absolute; left: 16px; bottom: 14px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.1); color: #fff; font-size: 0.78rem; font-weight: 600; }
+        .kit-preview-close { position: absolute; top: 10px; right: 12px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(255,255,255,0.12); color: #fff; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+        .kit-layer { z-index: 6; }
         .kit-colors { display: flex; gap: 8px; margin-top: 8px; }
         .kit-color { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 6px; border: 1px solid #3a3d44; border-radius: 999px; font-size: 0.75rem; color: #cfd3da; cursor: pointer; }
         .kit-color input { position: absolute; opacity: 0; pointer-events: none; }
@@ -52,8 +53,8 @@
         .kit-dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid #6b7280; }
         .kit-dot-black { background: #111; }
         .kit-dot-white { background: #f5f5f5; }
-        .kit-thumb { flex: 0 0 auto; width: 56px; height: 40px; padding: 0; border: 1px solid #3a3d44; border-radius: 8px; background: #f7f7f7; overflow: hidden; cursor: zoom-in; }
-        .kit-thumb img { width: 100%; height: 100%; object-fit: cover; }
+        .kit-thumb { flex: 0 0 auto; width: 56px; height: 40px; padding: 0; border: 1px solid #3a3d44; border-radius: 8px; background: #0b0d10; overflow: hidden; cursor: zoom-in; }
+        .kit-thumb img { width: 100%; height: 100%; object-fit: contain; padding: 3px; }
         .order-type-btn.active {
             border-color: #4ade80 !important;
             box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.2);
@@ -167,12 +168,14 @@
                             <img id="digitalButtonsLayer" src="" alt="Digital Buttons" class="controller-layer color-layer" style="display: none;">
                             <img id="halfEffectLayer" src="" alt="Half Effect" class="controller-layer color-layer" style="display: none;">
                             <img id="paddlesLayer" src="" alt="Paddles" class="controller-layer color-layer" style="display: none;">
+                            <!-- 4 Back Buttons Kit: se ve al voltear el mando -->
+                            <img id="backKitLayer" src="" alt="4 Back Buttons Kit" class="controller-layer kit-layer" data-base="{{ asset('back-kits/' . $model) }}" style="display: none;">
                         </div>
                     </div>
 
                     <!-- Vista del 4 Back Buttons Kit (se muestra al marcarlo) -->
                     <div class="kit-preview" id="kitPreview" hidden>
-                        <img id="kitPreviewImg" src="{{ asset('back-kits/' . $model . '-black.jpg') }}" data-base="{{ asset('back-kits/' . $model) }}" alt="4 Back Buttons Kit">
+                        <img id="kitPreviewImg" src="{{ asset('back-kits/' . $model . '-black.png') }}" data-base="{{ asset('back-kits/' . $model) }}" alt="4 Back Buttons Kit">
                         <span class="kit-preview-label" data-i18n="custom_kit_preview">4 Back Buttons Kit · vista trasera</span>
                         <button type="button" class="kit-preview-close" id="kitPreviewClose" aria-label="Cerrar">&times;</button>
                     </div>
@@ -320,7 +323,7 @@ Tel: 0251-110421 / 0412-7141909
                             </span>
                         </span>
                         <button type="button" class="kit-thumb" id="kitThumb" title="Ver el kit">
-                            <img id="kitThumbImg" src="{{ asset('back-kits/' . $model . '-black.jpg') }}" alt="">
+                            <img id="kitThumbImg" src="{{ asset('back-kits/' . $model . '-black.png') }}" alt="">
                         </button>
                         <span class="addon-price">+$70.00</span>
                         <input type="checkbox" id="backKitCheckbox" data-repair-price="70000" onchange="updateRepairTotal()">
@@ -609,6 +612,28 @@ Tel: 0251-110421 / 0412-7141909
             }));
         });
 
+        // Capa del kit sobre el mando cuando está volteado
+        function refreshKitLayer() {
+            const layer = document.getElementById('backKitLayer');
+            const kit = document.getElementById('backKitCheckbox');
+            if (!layer || !kit) return;
+            const color = (document.querySelector('input[name="back_kit_color"]:checked') || {}).value || 'black';
+            const onBack = typeof isBack !== 'undefined' && isBack;
+            if (kit.checked && onBack) {
+                const src = `${layer.dataset.base}-${color}-overlay.png`;
+                if (!layer.src.endsWith(src.split('/').pop())) layer.src = src;
+                layer.style.display = 'block';
+            } else {
+                layer.style.display = 'none';
+            }
+        }
+
+        // Voltea el mando a la vista trasera para ver el kit puesto
+        function showKitOnController() {
+            if (typeof isBack !== 'undefined' && !isBack && typeof toggleFlip === 'function') toggleFlip();
+            else refreshKitLayer();
+        }
+
         // 4 Back Buttons Kit: mostrar la vista trasera del kit al marcarlo o al tocar la miniatura
         document.addEventListener('DOMContentLoaded', () => {
             const preview = document.getElementById('kitPreview');
@@ -617,14 +642,18 @@ Tel: 0251-110421 / 0412-7141909
             const close = document.getElementById('kitPreviewClose');
             if (!preview) return;
             const show = () => { preview.hidden = false; if (window.innerWidth <= 992) preview.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
-            if (checkbox) checkbox.addEventListener('change', () => { if (checkbox.checked) show(); else preview.hidden = true; });
+            if (checkbox) checkbox.addEventListener('change', () => {
+                preview.hidden = true;
+                if (checkbox.checked) showKitOnController(); else refreshKitLayer();
+            });
             if (thumb) thumb.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); show(); });
             if (close) close.addEventListener('click', () => { preview.hidden = true; });
             const previewImg = document.getElementById('kitPreviewImg');
             const thumbImg = document.getElementById('kitThumbImg');
             document.querySelectorAll('input[name="back_kit_color"]').forEach(radio => {
-                radio.addEventListener('change', () => {
-                    const src = `${previewImg.dataset.base}-${radio.value}.jpg`;
+                // 'click' también funciona al tocar el color que ya está elegido
+                radio.addEventListener('click', () => {
+                    const src = `${previewImg.dataset.base}-${radio.value}.png`;
                     previewImg.src = src;
                     if (thumbImg) thumbImg.src = src;
                     // Elegir un color marca el kit automáticamente
@@ -632,7 +661,8 @@ Tel: 0251-110421 / 0412-7141909
                         checkbox.checked = true;
                         updateRepairTotal();
                     }
-                    show();
+                    preview.hidden = true;
+                    showKitOnController();
                 });
             });
             // Al cambiar cualquier color del mando, volver a mostrar el mando

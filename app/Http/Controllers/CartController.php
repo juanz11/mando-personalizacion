@@ -19,6 +19,15 @@ class CartController extends Controller
         $user = Auth::user();
         $price = round((float) $data['price'], 2);
 
+        // Controles del catálogo: nombre y precio salen del servidor, no del navegador
+        if ($request->filled('catalog_slug')) {
+            $product = config('catalog.' . $request->input('catalog_slug'));
+            abort_unless($product, 422, 'Producto no encontrado');
+            $price = round((float) $product['price'], 2);
+            $data['model'] = $product['model'];
+            $data['product_name'] = $product['name'] . ' - ' . strtoupper($product['model']) . ' Custom Controller';
+        }
+
         $cart = [
             [
                 'product_name' => $data['product_name'],

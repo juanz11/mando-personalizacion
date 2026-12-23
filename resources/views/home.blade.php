@@ -137,6 +137,34 @@
             </div>
         </section>
 
+        <!-- Controles listos (catálogo) -->
+        <section class="ready-section" id="controles-listos">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-eyebrow" data-i18n="home_ready_eyebrow">// LISTOS PARA JUGAR</span>
+                    <h2 data-i18n="home_ready_title">Controles armados por RTE</h2>
+                    <p data-i18n="home_ready_desc">Ediciones listas con joysticks TMR anti-drift, botones tipo clic y gatillos de mouse. Elegí el tuyo y lo armamos.</p>
+                </div>
+                <div class="ready-grid">
+                    @foreach(config('catalog', []) as $slug => $product)
+                        <a href="{{ route('product.show', $slug) }}" class="ready-card">
+                            <div class="ready-img">
+                                <img src="{{ asset('catalog/' . $slug . '/front.webp') }}" alt="{{ $product['name'] }}" loading="lazy">
+                            </div>
+                            <div class="ready-body">
+                                <span class="ready-model">{{ strtoupper($product['model']) }}</span>
+                                <h3>{{ $product['name'] }}</h3>
+                                <div class="ready-foot">
+                                    <span class="ready-price">${{ number_format($product['price'], 0) }}</span>
+                                    <span class="ready-cta" data-i18n="home_ready_btn">Ver control →</span>
+                                </div>
+                            </div>
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+
         <!-- Support -->
         <section class='support-section' style='padding: 80px 0; background: #0b0d10; border-top: 1px solid #26282c;'>
             <div class='container'>
@@ -338,6 +366,10 @@ Tel: 0251-110421 / 0412-7141909</code>
                 home_designs_eyebrow: '// DISEÑOS DESTACADOS',
                 home_designs_title: 'Controles con diseños completos',
                 home_designs_desc: 'Elegí uno de nuestros diseños exclusivos o usalo como base para crear el tuyo.',
+                home_ready_eyebrow: '// LISTOS PARA JUGAR',
+                home_ready_title: 'Controles armados por RTE',
+                home_ready_desc: 'Ediciones listas con joysticks TMR anti-drift, botones tipo clic y gatillos de mouse. Elegí el tuyo y lo armamos.',
+                home_ready_btn: 'Ver control →',
                 home_designs_btn: 'Ver control',
                 home_ps5_title: 'Mandos PS5',
                 home_ps5_desc: 'Diseñá tu DualSense con la combinación de colores y texturas que quieras.',
@@ -407,6 +439,10 @@ Tel: 0251-110421 / 0412-7141909</code>
                 home_designs_eyebrow: '// FEATURED DESIGNS',
                 home_designs_title: 'Controllers with full designs',
                 home_designs_desc: 'Pick one of our exclusive designs or use it as the base for your own.',
+                home_ready_eyebrow: '// READY TO PLAY',
+                home_ready_title: 'Controllers built by RTE',
+                home_ready_desc: 'Ready-made editions with anti-drift TMR joysticks, clicky buttons and mouse-click triggers. Pick yours and we build it.',
+                home_ready_btn: 'View controller →',
                 home_designs_btn: 'View controller',
                 home_ps5_title: 'PS5 Controllers',
                 home_ps5_desc: 'Design your DualSense with the colors and textures you want.',

@@ -14,6 +14,12 @@ Route::get('reparacion', function () {
     return view('repair');
 })->name('repair');
 
+Route::get('controles/{slug}', function ($slug) {
+    $product = config("catalog.$slug");
+    abort_unless($product, 404);
+    return view('product', ['slug' => $slug, 'product' => $product]);
+})->name('product.show');
+
 Route::get('/{model}', function ($model) {
     return view('customizer', ['model' => $model]);
 })->where('model', 'ps5|xbox')->name('customizer');
