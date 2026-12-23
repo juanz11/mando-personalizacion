@@ -105,6 +105,8 @@
                 ['slug' => 'hojas',      'name' => 'Hojas',      'img' => 'hojas.png'],
                 ['slug' => 'olas',       'name' => 'Olas',       'img' => 'olas.png'],
                 ['slug' => 'payaso',     'name' => 'Payaso',     'img' => 'payaso.png'],
+                ['slug' => 'golden-wave', 'name' => 'Golden Wave', 'img' => 'Golden wave.png'],
+                ['slug' => 'dibujo',     'name' => 'Dibujo',     'img' => 'Dibujo.png'],
             ];
         @endphp
         <section class="designs-section">

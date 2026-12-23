@@ -13,6 +13,17 @@
         .section-tab:hover { color: #fff; }
         .section-tab.active { color: #fff; border-bottom-color: #e31e24; }
         .panel-section[hidden] { display: none !important; }
+        /* Cada sección ocupa el alto restante del panel y hace scroll por dentro */
+        .panel-section { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+        .panel-section .tab-content { min-height: 0; }
+        .customization-panel > *:not(.panel-section), .panel-section > .tabs-nav { flex-shrink: 0; }
+        .panel-section[data-section-panel="mods"],
+        .panel-section[data-section-panel="extras"] { overflow-y: auto; padding: 4px 24px 24px; }
+        .tab-content, .panel-section { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.45) transparent; }
+        .panel-section::-webkit-scrollbar { width: 8px; }
+        .panel-section::-webkit-scrollbar-thumb, .tab-content::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.45); border-radius: 4px; }
+        .tab-content::-webkit-scrollbar { width: 8px; }
+        @media (max-width: 992px) { .panel-section { flex: none; } .panel-section[data-section-panel="mods"], .panel-section[data-section-panel="extras"] { overflow: visible; } }
         .addon-group-title { font-size: 0.95rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin: 6px 0 12px; color: #fff; }
         .addon-group-title:not(:first-child) { margin-top: 22px; }
         .addon-row { display: flex; align-items: center; gap: 14px; padding: 14px 16px; margin-bottom: 10px; border: 1px solid #26282c; border-radius: 12px; background: #111319; color: #fff; cursor: pointer; transition: border-color 0.2s; }

@@ -16,14 +16,16 @@ const controllerModels = {
                     { name: "Blanco", color: "blanco", price: 14990, type: "mate" },
                     { name: "Bright Orange", color: "bright-orange", price: 14990, type: "mate", image: "/Bright%20Orange.png" },
                     { name: "EEUU", color: "eeuu", price: 14990, type: "mate", image: "/EEUU.png", coversTouchpad: true },
-                    { name: "Fuego Azul", color: "fuego-azul", price: 14990, type: "mate", image: "/Fuego%20azul.png", coversTouchpad: true },
+                    { name: "Fuego Azul", color: "fuego-azul", price: 14990, type: "mate", image: "/Fuego%20azul.png" },
                     { name: "Wolf", color: "wolf", price: 14990, type: "mate", image: "/Wolf.png", coversTouchpad: true },
                     { name: "Carbon", color: "carbon", price: 14990, type: "mate", image: "/carbon.png", coversTouchpad: true },
                     { name: "Flowers", color: "flowers", price: 14990, type: "mate", image: "/flowers.png", coversTouchpad: true },
                     { name: "Galaxia", color: "galaxia", price: 14990, type: "mate", image: "/galaxia.png", coversTouchpad: true },
                     { name: "Hojas", color: "hojas", price: 14990, type: "mate", image: "/hojas.png", coversTouchpad: true },
                     { name: "Olas", color: "olas", price: 14990, type: "mate", image: "/olas.png", coversTouchpad: true },
-                    { name: "Payaso", color: "payaso", price: 14990, type: "mate", image: "/payaso.png", coversTouchpad: true }
+                    { name: "Payaso", color: "payaso", price: 14990, type: "mate", image: "/payaso.png", coversTouchpad: true },
+                    { name: "Golden Wave", color: "golden-wave", price: 14990, type: "mate", image: "/Golden%20wave.png", coversTouchpad: true },
+                    { name: "Dibujo", color: "dibujo", price: 14990, type: "mate", image: "/Dibujo.png", coversTouchpad: true }
                 ]
             },
             trim: {
@@ -152,6 +154,7 @@ const controllerModels = {
                 basePath: "https://customizer.diemgaming.com.ar/xbox/front-shell-panel",
                 previewImage: "front.png",
                 tintSource: { type: "mate", color: "blanco" },
+                localLayers: "/xbox-layers/front-shell",
                 colors: [
                     { name: "Default", color: "default", price: 0, type: "standard", typeLabel: "Standard Colors" },
                     { name: "Black", color: "black", price: 24990, type: "standard", typeLabel: "Retail" },
@@ -177,6 +180,7 @@ const controllerModels = {
                 basePath: "https://customizer.diemgaming.com.ar/xbox/action-buttons",
                 previewImage: "front.png",
                 tintSource: { type: "mate", color: "amarillo" },
+                localLayers: "/xbox-layers/abxy",
                 colors: [
                     { name: "Default", color: "default", price: 0, type: "standard", typeLabel: "Standard Colors" },
                     { name: "Light Violet", color: "light-violet", price: 8990, type: "standard", typeLabel: "Standard Colors" },
@@ -209,6 +213,7 @@ const controllerModels = {
                 basePath: "https://customizer.diemgaming.com.ar/xbox/d-pad",
                 previewImage: "front.png",
                 tintSource: { type: "mate", color: "blanco" },
+                localLayers: "/xbox-layers/dpad",
                 colors: [
                     { name: "Default", color: "default", price: 0, type: "standard", typeLabel: "Standard Colors" },
                     { name: "Light Violet", color: "light-violet", price: 4990, type: "standard", typeLabel: "Standard Colors" },
@@ -240,6 +245,7 @@ const controllerModels = {
                 basePath: "https://customizer.diemgaming.com.ar/xbox/share-options",
                 previewImage: "front.png",
                 tintSource: { type: "mate", color: "blanco" },
+                localLayers: "/xbox-layers/menu",
                 colors: [
                     { name: "Default", color: "default", price: 0, type: "standard", typeLabel: "Standard Colors" },
                     { name: "Light Violet", color: "light-violet", price: 4990, type: "standard", typeLabel: "Standard Colors" },
@@ -291,6 +297,8 @@ const controllerModels = {
             },
             shareButton: {
                 title: "Share Button",
+                layerId: "shareButtonLayer",
+                localLayers: "/xbox-layers/share",
                 colors: [
                     { name: "Default", color: "default", price: 0, type: "standard", typeLabel: "Standard Colors" },
                     { name: "Light Violet", color: "light-violet", price: 2990, type: "standard", typeLabel: "Standard Colors" },
@@ -319,6 +327,7 @@ const controllerModels = {
                 previewImage: "front.png",
                 variant: "front",
                 tintSource: { type: "mate", color: "blanco" },
+                localLayers: "/xbox-layers/bumpers",
                 colors: [
                     { name: "Default", color: "default", price: 0, type: "standard", typeLabel: "Standard Colors" },
                     { name: "White", color: "white", price: 7990, type: "standard", typeLabel: "Standard Colors" },
@@ -375,6 +384,7 @@ const controllerModels = {
                 basePath: "https://customizer.diemgaming.com.ar/xbox/sticks",
                 previewImage: "front.png",
                 tintSource: { type: "mate", color: "blanco" },
+                localLayers: "/xbox-layers/sticks",
                 colors: [
                     { name: "Default", color: "default", price: 0, type: "standard", typeLabel: "Standard Colors" },
                     { name: "Black", color: "black", price: 6990, type: "standard", typeLabel: "Standard Colors - $6.99" },
@@ -537,7 +547,9 @@ const colorSwatches = {
     'galaxia': 'linear-gradient(135deg, #311b92 0%, #7b1fa2 50%, #e91e63 100%)',
     'hojas': 'linear-gradient(135deg, #1b5e20 0%, #4caf50 100%)',
     'olas': 'linear-gradient(135deg, #01579b 0%, #29b6f6 100%)',
-    'payaso': 'linear-gradient(135deg, #e53935 0%, #fdd835 50%, #8e24aa 100%)'
+    'payaso': 'linear-gradient(135deg, #e53935 0%, #fdd835 50%, #8e24aa 100%)',
+    'golden-wave': 'linear-gradient(135deg, #111111 0%, #111111 45%, #f5a623 55%, #111111 100%)',
+    'dibujo': 'linear-gradient(135deg, #29b6f6 0%, #fdd835 50%, #43a047 100%)'
 };
 
 function getSwatchColor(color) {
@@ -720,6 +732,13 @@ function createColorButton(color, part, partConfig) {
 }
 
 function getImageUrl(partConfig, color, layer) {
+    // Capas propias (editables de Xbox) para los colores del catálogo nuevo
+    if (usesLocalLayer(partConfig, color)) {
+        return `${partConfig.localLayers}/${color.color}.png`;
+    }
+    if (color.color === 'default' && !partConfig.basePath) {
+        return '';
+    }
     if (needsTint(partConfig, color)) {
         color = partConfig.tintSource;
     }
@@ -758,7 +777,13 @@ function selectColor(part, color, price) {
 // ---- Colores nuevos sin imagen propia: se tiñe la imagen clara de la pieza con un filtro SVG ----
 const NATIVE_IMAGE_TYPES = ['mate', 'texturas'];
 
+function usesLocalLayer(partConfig, color) {
+    return !!(partConfig.localLayers && color && color.color !== 'default'
+        && !color.image && !color.images && !NATIVE_IMAGE_TYPES.includes(color.type));
+}
+
 function needsTint(partConfig, color) {
+    if (usesLocalLayer(partConfig, color)) return false;
     return !!(partConfig.tintSource && color && color.color !== 'default'
         && !color.image && !color.images && !NATIVE_IMAGE_TYPES.includes(color.type));
 }
