@@ -137,10 +137,31 @@ const controllerModels = {
                 layerId: "backPanelLayer",
                 side: "back",
                 basePath: "https://customizer.diemgaming.com.ar/ps5/back-shell",
+                localLayers: "/ps5-layers/back-shell",
+                localExt: "webp",
                 previewImage: "back.png",
                 colors: [
-                    { name: "Default", color: "default", price: 0, type: "mate" },
-                    { name: "Negro", color: "negro", price: 14990, type: "mate" }
+                    { name: "Default", color: "default", price: 0, type: "solid", typeLabel: "Solid / Basic — $14.99" },
+                    { name: "White", color: "solid-white", price: 14990, type: "solid", typeLabel: "Solid / Basic — $14.99" },
+                    { name: "Black", color: "solid-black", price: 14990, type: "solid", typeLabel: "Solid / Basic — $14.99" },
+                    { name: "Bright Orange", color: "solid-bright-orange", price: 14990, type: "solid", typeLabel: "Solid / Basic — $14.99" },
+                    { name: "Lime Green", color: "solid-lime-green", price: 14990, type: "solid", typeLabel: "Solid / Basic — $14.99" },
+                    { name: "Dark Purple", color: "solid-dark-purple", price: 14990, type: "solid", typeLabel: "Solid / Basic — $14.99" },
+                    { name: "Cherry Blossoms Pink", color: "solid-cherry-blossoms-pink", price: 14990, type: "solid", typeLabel: "Solid / Basic — $14.99" },
+                    { name: "Passion Red", color: "solid-passion-red", price: 14990, type: "solid", typeLabel: "Solid / Basic — $14.99" },
+                    { name: "New Hope Gray", color: "solid-new-hope-gray", price: 14990, type: "solid", typeLabel: "Solid / Basic — $14.99" },
+                    { name: "Vampire Red", color: "solid-vampire-red", price: 14990, type: "solid", typeLabel: "Solid / Basic — $14.99" },
+                    { name: "Black/White", color: "nonslip-black-white", price: 17990, type: "nonslip", typeLabel: "Performance Non-Slip — $17.99" },
+                    { name: "Classic Gray/Dark Gray", color: "nonslip-classic-gray-dark-gray", price: 17990, type: "nonslip", typeLabel: "Performance Non-Slip — $17.99" },
+                    { name: "Black", color: "nonslip-black", price: 17990, type: "nonslip", typeLabel: "Performance Non-Slip — $17.99" },
+                    { name: "Black", color: "rubber-black", price: 19990, type: "rubber", typeLabel: "Rubberized Grip — $19.99" },
+                    { name: "White/Black", color: "rubber-white-black", price: 19990, type: "rubber", typeLabel: "Rubberized Grip — $19.99" },
+                    { name: "Red/Black", color: "rubber-red-black", price: 19990, type: "rubber", typeLabel: "Rubberized Grip — $19.99" },
+                    { name: "Blue/Black", color: "rubber-blue-black", price: 19990, type: "rubber", typeLabel: "Rubberized Grip — $19.99" },
+                    { name: "Green/Black", color: "rubber-green-black", price: 19990, type: "rubber", typeLabel: "Rubberized Grip — $19.99" },
+                    { name: "Purple/Black", color: "rubber-purple-black", price: 19990, type: "rubber", typeLabel: "Rubberized Grip — $19.99" },
+                    { name: "Clear Lime Green", color: "clear-lime-green", price: 15990, type: "clear", typeLabel: "Clear — $15.99" },
+                    { name: "Green/Purple", color: "chameleon-green-purple", price: 19990, type: "chameleon", typeLabel: "Glossy Chameleon — $19.99" }
                 ]
             }
         }
@@ -484,6 +505,26 @@ const controllerModels = {
 };
 
 const colorSwatches = {
+    'solid-white': '#f2f3f5',
+    'solid-black': '#1b1b1d',
+    'solid-bright-orange': '#ff6a13',
+    'solid-lime-green': '#4cd137',
+    'solid-dark-purple': '#5b2a9e',
+    'solid-cherry-blossoms-pink': '#f4c2d7',
+    'solid-passion-red': '#d7191f',
+    'solid-new-hope-gray': '#b9bcc3',
+    'solid-vampire-red': '#8e0d16',
+    'nonslip-black-white': 'linear-gradient(90deg, #1c1c1e 0 30%, #f2f3f5 30% 70%, #1c1c1e 70%)',
+    'nonslip-classic-gray-dark-gray': 'linear-gradient(90deg, #4a4c52 0 30%, #9a9ca2 30% 70%, #4a4c52 70%)',
+    'nonslip-black': 'linear-gradient(90deg, #111 0 30%, #2a2a2e 30% 70%, #111 70%)',
+    'rubber-black': 'radial-gradient(circle at 30% 30%, #555 0 12%, transparent 13%), radial-gradient(circle at 70% 60%, #555 0 10%, transparent 11%), #141416',
+    'rubber-white-black': 'radial-gradient(circle at 30% 30%, #eee 0 14%, transparent 15%), radial-gradient(circle at 70% 65%, #eee 0 12%, transparent 13%), #141416',
+    'rubber-red-black': 'radial-gradient(circle at 30% 30%, #d41a24 0 14%, transparent 15%), radial-gradient(circle at 70% 65%, #d41a24 0 12%, transparent 13%), #141416',
+    'rubber-blue-black': 'radial-gradient(circle at 30% 30%, #2f8fe0 0 14%, transparent 15%), radial-gradient(circle at 70% 65%, #2f8fe0 0 12%, transparent 13%), #141416',
+    'rubber-green-black': 'radial-gradient(circle at 30% 30%, #2fb83a 0 14%, transparent 15%), radial-gradient(circle at 70% 65%, #2fb83a 0 12%, transparent 13%), #141416',
+    'rubber-purple-black': 'radial-gradient(circle at 30% 30%, #6a3ac8 0 14%, transparent 15%), radial-gradient(circle at 70% 65%, #6a3ac8 0 12%, transparent 13%), #141416',
+    'clear-lime-green': 'rgba(200, 242, 28, 0.7)',
+    'chameleon-green-purple': 'linear-gradient(135deg, #19c2a0 0%, #7b2fbf 100%)',
     'light-violet': '#b39ddb',
     'heaven-blue': '#4fc3f7',
     'cherry-blossoms-pink': '#f8bbd0',
@@ -554,7 +595,7 @@ const colorSwatches = {
 
 function getSwatchColor(color) {
     const nameKey = color.name.toLowerCase().replace(/\s+/g, '-');
-    return colorSwatches[nameKey] || colorSwatches[color.color] || 'linear-gradient(135deg, #555 0%, #777 100%)';
+    return colorSwatches[color.color] || colorSwatches[nameKey] || 'linear-gradient(135deg, #555 0%, #777 100%)';
 }
 
 const orderTypes = { new: 79990, mailIn: 55000 };
@@ -734,7 +775,7 @@ function createColorButton(color, part, partConfig) {
 function getImageUrl(partConfig, color, layer) {
     // Capas propias (editables de Xbox) para los colores del catálogo nuevo
     if (usesLocalLayer(partConfig, color)) {
-        return `${partConfig.localLayers}/${color.color}.png`;
+        return `${partConfig.localLayers}/${color.color}.${partConfig.localExt || 'png'}`;
     }
     if (color.color === 'default' && !partConfig.basePath) {
         return '';
