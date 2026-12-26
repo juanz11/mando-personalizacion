@@ -307,6 +307,14 @@ Tel: 0251-110421 / 0412-7141909
                     <h4 class="addon-group-title" data-i18n="custom_mods_upgrades">Mejoras</h4>
                     <label class="addon-row">
                         <span class="addon-info">
+                            <strong data-i18n="custom_mod_tmr">TMR Joysticks</strong>
+                            <small data-i18n="custom_mod_tmr_desc">Joysticks magnéticos TMR: adiós al drift.</small>
+                        </span>
+                        <span class="addon-price">+$55.00</span>
+                        <input type="checkbox" id="tmrCheckbox" value="tmr" data-repair-price="55000" onchange="updateRepairTotal()">
+                    </label>
+                    <label class="addon-row">
+                        <span class="addon-info">
                             <strong data-i18n="custom_mod_clicky">Mouse Click Buttons</strong>
                             <small data-i18n="custom_mod_clicky_desc">Botones frontales y gatillos tipo clic de mouse.</small>
                         </span>
@@ -464,6 +472,8 @@ Tel: 0251-110421 / 0412-7141909
                     custom_mods_upgrades: 'Mejoras',
                     custom_mod_clicky: 'Mouse Click Buttons',
                     custom_mod_clicky_desc: 'Botones frontales y gatillos tipo clic de mouse.',
+                    custom_mod_tmr: 'Joysticks TMR',
+                    custom_mod_tmr_desc: 'Joysticks magnéticos TMR: adiós al drift.',
                     custom_mod_back: '4 Back Buttons Kit',
                     custom_mod_back_desc: 'Incluye carcasa compatible y grips.',
                     custom_extra_warranty: 'Garantía extendida (12 meses)',
@@ -514,6 +524,8 @@ Tel: 0251-110421 / 0412-7141909
                     custom_mods_upgrades: 'Upgrades',
                     custom_mod_clicky: 'Mouse Click Buttons',
                     custom_mod_clicky_desc: 'Clicky face buttons and triggers.',
+                    custom_mod_tmr: 'TMR Joysticks',
+                    custom_mod_tmr_desc: 'Magnetic TMR joysticks — no more stick drift.',
                     custom_mod_back: '4 Back Buttons Kit',
                     custom_mod_back_desc: 'Includes compatible shell and grips.',
                     custom_extra_warranty: 'Extended Warranty (12 months)',

@@ -6,6 +6,8 @@ const controllerModels = {
                 title: "Front Shell Panel",
                 layerId: "frontShellLayer",
                 basePath: "https://customizer.diemgaming.com.ar/ps5/front-shell-panel",
+                localLayers: "/ps5-layers/front-shell",
+                localExt: "webp",
                 colors: [
                     { name: "Default", color: "default", price: 0, type: "mate" },
                     { name: "Negro", color: "negro", price: 14990, type: "mate" },
@@ -14,7 +16,17 @@ const controllerModels = {
                     { name: "Naranja Fluor", color: "naranja-fluor", price: 14990, type: "mate" },
                     { name: "Gris", color: "gris", price: 14990, type: "mate" },
                     { name: "Blanco", color: "blanco", price: 14990, type: "mate" },
-                    { name: "Bright Orange", color: "bright-orange", price: 14990, type: "mate", image: "/Bright%20Orange.png" },
+                    { name: "Bright Orange", color: "bright-orange", price: 16990, type: "solid", typeLabel: "Solid Colors — $16.99", image: "/Bright%20Orange.png" },
+                    { name: "Scarlet Red", color: "fs-scarlet-red", price: 16990, type: "solid", typeLabel: "Solid Colors — $16.99" },
+                    { name: "Heaven Blue", color: "fs-heaven-blue", price: 16990, type: "solid", typeLabel: "Solid Colors — $16.99" },
+                    { name: "New Hope Gray", color: "fs-new-hope-gray", price: 16990, type: "solid", typeLabel: "Solid Colors — $16.99" },
+                    { name: "Passion Red", color: "fs-passion-red", price: 16990, type: "solid", typeLabel: "Solid Colors — $16.99" },
+                    { name: "Soft Touch Black", color: "fs-soft-touch-black", price: 16990, type: "solid", typeLabel: "Solid Colors — $16.99" },
+                    { name: "Original White", color: "fs-original-white", price: 16990, type: "solid", typeLabel: "Solid Colors — $16.99" },
+                    { name: "Cherry Blossoms Pink", color: "fs-cherry-blossoms-pink", price: 16990, type: "solid", typeLabel: "Solid Colors — $16.99" },
+                    { name: "Blue", color: "fs-blue", price: 16990, type: "solid", typeLabel: "Solid Colors — $16.99" },
+                    { name: "Caution Yellow", color: "fs-caution-yellow", price: 16990, type: "solid", typeLabel: "Solid Colors — $16.99" },
+                    { name: "Racing Green", color: "fs-racing-green", price: 16990, type: "solid", typeLabel: "Solid Colors — $16.99" },
                     { name: "EEUU", color: "eeuu", price: 14990, type: "mate", image: "/EEUU.png", coversTouchpad: true },
                     { name: "Fuego Azul", color: "fuego-azul", price: 14990, type: "mate", image: "/Fuego%20azul.png" },
                     { name: "Wolf", color: "wolf", price: 14990, type: "mate", image: "/Wolf.png", coversTouchpad: true },
@@ -32,6 +44,9 @@ const controllerModels = {
                 title: "Trim",
                 layerId: "trimLayer",
                 basePath: "https://customizer.diemgaming.com.ar/ps5/trim",
+                localLayers: "/ps5-layers/trim",
+                localExt: "webp",
+                localAll: false,
                 colors: [
                     { name: "Default", color: "default", price: 0, type: "mate" },
                     { name: "Negro", color: "negro", price: 6990, type: "mate" },
@@ -40,13 +55,28 @@ const controllerModels = {
                     { name: "Gris", color: "gris", price: 6990, type: "mate" },
                     { name: "Rojo", color: "rojo", price: 6990, type: "mate" },
                     { name: "Naranja Fluor", color: "naranja-fluor", price: 6990, type: "mate" },
-                    { name: "Blanco", color: "blanco", price: 6990, type: "mate" }
+                    { name: "Blanco", color: "blanco", price: 6990, type: "mate" },
+                    { name: "Glossy Graphite Carbon Fiber", color: "tr-glossy-graphite-carbon-fiber", price: 16990, type: "trtex", typeLabel: "Texturas — $16.99", local: true },
+                    { name: "Soft Touch Blood Sacrifice", color: "tr-soft-touch-blood-sacrifice", price: 16990, type: "trtex", typeLabel: "Texturas — $16.99", local: true },
+                    { name: "Glossy Chameleon Blue Purple", color: "tr-glossy-chameleon-blue-purple", price: 17990, type: "trcham", typeLabel: "Glossy Chameleon — $17.99", local: true },
+                    { name: "Glossy Chameleon Green Purple", color: "tr-glossy-chameleon-green-purple", price: 17990, type: "trcham", typeLabel: "Glossy Chameleon — $17.99", local: true },
+                    { name: "Matte UV Champagne Gold", color: "tr-matte-uv-champagne-gold", price: 15990, type: "trprem", typeLabel: "Premium — $15.99", local: true },
+                    { name: "Soft Touch Vampire Red", color: "tr-soft-touch-vampire-red", price: 15990, type: "trprem", typeLabel: "Premium — $15.99", local: true },
+                    { name: "Glossy Chrome Red", color: "tr-glossy-chrome-red", price: 15990, type: "trprem", typeLabel: "Premium — $15.99", local: true },
+                    { name: "Matte UV Cherry Blossoms Pink", color: "tr-matte-uv-cherry-blossoms-pink", price: 14990, type: "trsolid", typeLabel: "Solid Colors — $14.99", local: true },
+                    { name: "Soft Touch Dark Purple", color: "tr-soft-touch-dark-purple", price: 14990, type: "trsolid", typeLabel: "Solid Colors — $14.99", local: true },
+                    { name: "Soft Touch Deep Blue", color: "tr-soft-touch-deep-blue", price: 14990, type: "trsolid", typeLabel: "Solid Colors — $14.99", local: true },
+                    { name: "Clear Lime Green", color: "tr-clear-lime-green", price: 14990, type: "trsolid", typeLabel: "Solid Colors — $14.99", local: true },
+                    { name: "Soft Touch Racing Green", color: "tr-soft-touch-racing-green", price: 14990, type: "trsolid", typeLabel: "Solid Colors — $14.99", local: true }
                 ]
             },
             actionButtons: {
                 title: "Action Buttons",
                 layerId: "actionButtonsLayer",
                 basePath: "https://customizer.diemgaming.com.ar/ps5/action-buttons",
+                localLayers: "/ps5-layers/face",
+                localExt: "webp",
+                localAll: false,
                 colors: [
                     { name: "Default", color: "default", price: 0, type: "mate" },
                     { name: "Negro", color: "negro", price: 5000, type: "mate" },
@@ -55,13 +85,25 @@ const controllerModels = {
                     { name: "Verde", color: "verde", price: 5000, type: "mate" },
                     { name: "Rosa", color: "rosa", price: 5000, type: "mate" },
                     { name: "Amarillo", color: "amarillo", price: 5000, type: "mate" },
-                    { name: "Azul Mar Claro", color: "azul-mar-claro", price: 5000, type: "mate", image: "/Botones%20derechos.png" }
+                    { name: "Azul Mar Claro", color: "azul-mar-claro", price: 5000, type: "mate", image: "/Botones%20derechos.png" },
+                    { name: "Glossy Chameleon Blue Purple", color: "bt-glossy-chameleon-blue-purple", price: 9990, type: "fbcham", typeLabel: "Chameleon — $9.99", local: true },
+                    { name: "Glossy Chameleon Green Purple", color: "bt-glossy-chameleon-green-purple", price: 9990, type: "fbcham", typeLabel: "Chameleon — $9.99", local: true },
+                    { name: "Metallic Champagne Gold", color: "bt-metallic-champagne-gold", price: 8990, type: "fbprem", typeLabel: "Premium / Metallic — $8.99", local: true },
+                    { name: "Matte UV Vampire Red", color: "bt-matte-uv-vampire-red", price: 8990, type: "fbprem", typeLabel: "Premium / Metallic — $8.99", local: true },
+                    { name: "Bright Orange", color: "bt-bright-orange", price: 7990, type: "fbsol", typeLabel: "Solid Colors — $7.99", local: true },
+                    { name: "Cherry Blossoms Pink", color: "bt-cherry-blossoms-pink", price: 7990, type: "fbsol", typeLabel: "Solid Colors — $7.99", local: true },
+                    { name: "New Hope Gray", color: "bt-new-hope-gray", price: 7990, type: "fbsol", typeLabel: "Solid Colors — $7.99", local: true },
+                    { name: "Dark Purple", color: "bt-dark-purple", price: 7990, type: "fbsol", typeLabel: "Solid Colors — $7.99", local: true },
+                    { name: "Clear Lime Green", color: "bt-clear-lime-green", price: 6990, type: "fbclr", typeLabel: "Clear — $6.99", local: true }
                 ]
             },
             dpad: {
                 title: "D-pad",
                 layerId: "dpadLayer",
                 basePath: "https://customizer.diemgaming.com.ar/ps5/d-pad",
+                localLayers: "/ps5-layers/dpad",
+                localExt: "webp",
+                localAll: false,
                 colors: [
                     { name: "Default", color: "default", price: 0, type: "mate" },
                     { name: "Negro", color: "negro", price: 5000, type: "mate" },
@@ -69,20 +111,39 @@ const controllerModels = {
                     { name: "Azul", color: "azul", price: 5000, type: "mate" },
                     { name: "Verde", color: "verde", price: 5000, type: "mate" },
                     { name: "Blanco", color: "blanco", price: 5000, type: "mate" },
-                    { name: "Azul Mar Claro", color: "azul-mar-claro", price: 5000, type: "mate", image: "/Botones%20izquierdos.png" }
+                    { name: "Azul Mar Claro", color: "azul-mar-claro", price: 5000, type: "mate", image: "/Botones%20izquierdos.png" },
+                    { name: "Glossy Chameleon Blue Purple", color: "bt-glossy-chameleon-blue-purple", price: 7990, type: "dpcham", typeLabel: "Chameleon — $7.99", local: true },
+                    { name: "Glossy Chameleon Green Purple", color: "bt-glossy-chameleon-green-purple", price: 7990, type: "dpcham", typeLabel: "Chameleon — $7.99", local: true },
+                    { name: "Metallic Champagne Gold", color: "bt-metallic-champagne-gold", price: 6990, type: "dpprem", typeLabel: "Premium / Metallic — $6.99", local: true },
+                    { name: "Matte UV Vampire Red", color: "bt-matte-uv-vampire-red", price: 6990, type: "dpprem", typeLabel: "Premium / Metallic — $6.99", local: true },
+                    { name: "Bright Orange", color: "bt-bright-orange", price: 5990, type: "dpsol", typeLabel: "Solid Colors — $5.99", local: true },
+                    { name: "Cherry Blossoms Pink", color: "bt-cherry-blossoms-pink", price: 5990, type: "dpsol", typeLabel: "Solid Colors — $5.99", local: true },
+                    { name: "New Hope Gray", color: "bt-new-hope-gray", price: 5990, type: "dpsol", typeLabel: "Solid Colors — $5.99", local: true },
+                    { name: "Dark Purple", color: "bt-dark-purple", price: 5990, type: "dpsol", typeLabel: "Solid Colors — $5.99", local: true },
+                    { name: "Clear Lime Green", color: "bt-clear-lime-green", price: 4990, type: "dpclr", typeLabel: "Clear — $4.99", local: true }
                 ]
             },
             touchpad: {
                 title: "Touchpad",
                 layerId: "touchpadLayer",
                 basePath: "https://customizer.diemgaming.com.ar/ps5/touchpad",
+                localLayers: "/ps5-layers/touchpad",
+                localExt: "webp",
+                localAll: false,
                 colors: [
                     { name: "Default", color: "default", price: 0, type: "mate" },
                     { name: "Negro", color: "negro", price: 6990, type: "mate" },
                     { name: "Gris", color: "gris", price: 6990, type: "mate" },
                     { name: "Blanco", color: "blanco", price: 6990, type: "mate" },
                     { name: "Azul", color: "azul", price: 6990, type: "mate" },
-                    { name: "Azul Mar Claro", color: "azul-mar-claro", price: 6990, type: "mate", image: "/Touch%20Pad-%20Azul%20claro.png" }
+                    { name: "Azul Mar Claro", color: "azul-mar-claro", price: 6990, type: "mate", image: "/Touch%20Pad-%20Azul%20claro.png" },
+                    { name: "Passion Red", color: "tp-passion-red", price: 9990, type: "tpcat", typeLabel: "Catálogo — $9.99", local: true },
+                    { name: "Clear Lime Green", color: "tp-clear-lime-green", price: 9990, type: "tpcat", typeLabel: "Catálogo — $9.99", local: true },
+                    { name: "Glossy Chrome Blue", color: "tp-glossy-chrome-blue", price: 9990, type: "tpcat", typeLabel: "Catálogo — $9.99", local: true },
+                    { name: "Glossy Chameleon Green Purple", color: "tp-glossy-chameleon-green-purple", price: 9990, type: "tpcat", typeLabel: "Catálogo — $9.99", local: true },
+                    { name: "Champagne Gold", color: "tp-champagne-gold", price: 9990, type: "tpcat", typeLabel: "Catálogo — $9.99", local: true },
+                    { name: "Bright Orange", color: "tp-bright-orange", price: 9990, type: "tpcat", typeLabel: "Catálogo — $9.99", local: true },
+                    { name: "Dark Purple", color: "tp-dark-purple", price: 9990, type: "tpcat", typeLabel: "Catálogo — $9.99", local: true }
                 ]
             },
             sticks: {
@@ -95,6 +156,9 @@ const controllerModels = {
                     { layerId: "sticksGenericRightTop", variant: "generic-right", piece: "top" },
                     { layerId: "sticksGenericRightBase", variant: "generic-right", piece: "base" }
                 ],
+                localLayers: "/ps5-layers/sticks",
+                localExt: "webp",
+                localAll: false,
                 colors: [
                     { name: "Default", color: "default", price: 0, type: "mate" },
                     { name: "Negro", color: "negro", price: 5000, type: "mate" },
@@ -107,7 +171,16 @@ const controllerModels = {
                     { name: "Rosa", color: "rosa", price: 5000, type: "mate" },
                     { name: "Violeta", color: "violeta", price: 5000, type: "mate" },
                     { name: "Blanco", color: "blanco", price: 5000, type: "mate" },
-                    { name: "Amarillo", color: "amarillo", price: 5000, type: "mate" }
+                    { name: "Amarillo", color: "amarillo", price: 5000, type: "mate" },
+                    { name: "Blue", color: "st-blue", price: 4990, type: "ststd", typeLabel: "Standard Colors — $4.99 (par)", local: true },
+                    { name: "Green", color: "st-green", price: 4990, type: "ststd", typeLabel: "Standard Colors — $4.99 (par)", local: true },
+                    { name: "Cherry Blossoms Pink", color: "st-cherry-blossoms-pink", price: 4990, type: "ststd", typeLabel: "Standard Colors — $4.99 (par)", local: true },
+                    { name: "Classic Gray", color: "st-classic-gray", price: 4990, type: "ststd", typeLabel: "Standard Colors — $4.99 (par)", local: true },
+                    { name: "Clear Lime Green", color: "st-clear-lime-green", price: 4990, type: "ststd", typeLabel: "Standard Colors — $4.99 (par)", local: true },
+                    { name: "Black Metal", color: "st-black-metal", price: 6990, type: "stmetal", typeLabel: "Metal Aluminum — $6.99 (par)", local: true },
+                    { name: "Gold Metal", color: "st-gold-metal", price: 6990, type: "stmetal", typeLabel: "Metal Aluminum — $6.99 (par)", local: true },
+                    { name: "Silver Metal", color: "st-silver-metal", price: 6990, type: "stmetal", typeLabel: "Metal Aluminum — $6.99 (par)", local: true },
+                    { name: "Red Metal", color: "st-red-metal", price: 6990, type: "stmetal", typeLabel: "Metal Aluminum — $6.99 (par)", local: true }
                 ]
             },
             rings: {
@@ -126,10 +199,23 @@ const controllerModels = {
                 title: "Logo",
                 layerId: "logoLayer",
                 basePath: "https://customizer.diemgaming.com.ar/ps5/logo",
+                localLayers: "/ps5-layers/logo",
+                localExt: "webp",
+                localAll: false,
                 colors: [
                     { name: "Default", color: "default", price: 0, type: "mate" },
                     { name: "Cromo", color: "cromo", price: 5000, type: "mate" },
-                    { name: "Dorado", color: "dorado", price: 5000, type: "mate" }
+                    { name: "Dorado", color: "dorado", price: 5000, type: "mate" },
+                    { name: "Multicolor Classic", color: "lg-multicolor", price: 5990, type: "lgmulti", typeLabel: "Multicolor — $5.99", local: true },
+                    { name: "Black", color: "lg-black", price: 3990, type: "lgsolid", typeLabel: "Solid Colors — $3.99", local: true },
+                    { name: "White", color: "lg-white", price: 3990, type: "lgsolid", typeLabel: "Solid Colors — $3.99", local: true },
+                    { name: "Red", color: "lg-red", price: 3990, type: "lgsolid", typeLabel: "Solid Colors — $3.99", local: true },
+                    { name: "Purple", color: "lg-purple", price: 3990, type: "lgsolid", typeLabel: "Solid Colors — $3.99", local: true },
+                    { name: "Light Blue", color: "lg-light-blue", price: 3990, type: "lgsolid", typeLabel: "Solid Colors — $3.99", local: true },
+                    { name: "Blue", color: "lg-blue", price: 3990, type: "lgsolid", typeLabel: "Solid Colors — $3.99", local: true },
+                    { name: "Yellow", color: "lg-yellow", price: 3990, type: "lgsolid", typeLabel: "Solid Colors — $3.99", local: true },
+                    { name: "Orange", color: "lg-orange", price: 3990, type: "lgsolid", typeLabel: "Solid Colors — $3.99", local: true },
+                    { name: "Green", color: "lg-green", price: 3990, type: "lgsolid", typeLabel: "Solid Colors — $3.99", local: true }
                 ]
             },
             backPanel: {
@@ -505,6 +591,63 @@ const controllerModels = {
 };
 
 const colorSwatches = {
+    'lg-multicolor': 'conic-gradient(#e3161d 0 25%, #f7d117 0 50%, #18b8d8 0 75%, #1f5fe0 0)',
+    'lg-black': '#1a1a1c',
+    'lg-white': '#f4f4f4',
+    'lg-red': '#d8141b',
+    'lg-purple': '#7a1fc2',
+    'lg-light-blue': '#3fb8ec',
+    'lg-blue': '#1546d8',
+    'lg-yellow': '#f7c91a',
+    'lg-orange': '#f2620f',
+    'lg-green': '#2fae38',
+    'tr-glossy-graphite-carbon-fiber': 'repeating-linear-gradient(45deg, #1b1b1d 0 4px, #3a3a3e 4px 8px)',
+    'tr-soft-touch-blood-sacrifice': 'radial-gradient(circle at 35% 40%, #9e0b12 0 18%, transparent 19%), radial-gradient(circle at 68% 65%, #9e0b12 0 12%, transparent 13%), #f2f2f2',
+    'tr-glossy-chameleon-blue-purple': 'linear-gradient(135deg, #2962ff 0%, #9c27b0 100%)',
+    'tr-glossy-chameleon-green-purple': 'linear-gradient(135deg, #19c2a0 0%, #7b2fbf 100%)',
+    'tr-matte-uv-champagne-gold': '#d8c79a',
+    'tr-soft-touch-vampire-red': '#7a0f16',
+    'tr-glossy-chrome-red': '#c8101c',
+    'tr-matte-uv-cherry-blossoms-pink': '#f3c6d0',
+    'tr-soft-touch-dark-purple': '#4b2a8f',
+    'tr-soft-touch-deep-blue': '#1a4fbf',
+    'tr-clear-lime-green': 'rgba(200, 242, 28, 0.7)',
+    'tr-soft-touch-racing-green': '#1e4b38',
+    'bt-glossy-chameleon-blue-purple': 'linear-gradient(135deg, #2962ff 0%, #9c27b0 100%)',
+    'bt-glossy-chameleon-green-purple': 'linear-gradient(135deg, #19c2a0 0%, #7b2fbf 100%)',
+    'bt-metallic-champagne-gold': 'linear-gradient(135deg, #d8c79a 0%, #ffffff 50%, #d8c79a 100%)',
+    'bt-matte-uv-vampire-red': '#7a0f16',
+    'bt-bright-orange': '#f26a1b',
+    'bt-cherry-blossoms-pink': '#f3c6d0',
+    'bt-new-hope-gray': '#a0a4a9',
+    'bt-dark-purple': '#4b2a8f',
+    'bt-clear-lime-green': 'rgba(200, 242, 28, 0.7)',
+    'tp-passion-red': '#d01c22',
+    'tp-clear-lime-green': 'rgba(200, 242, 28, 0.7)',
+    'tp-glossy-chrome-blue': '#1638d6',
+    'tp-glossy-chameleon-green-purple': 'linear-gradient(135deg, #19c2a0 0%, #7b2fbf 100%)',
+    'tp-champagne-gold': '#d8c79a',
+    'tp-bright-orange': '#f26a1b',
+    'tp-dark-purple': '#4b2a8f',
+    'st-blue': '#1f5fd6',
+    'st-green': '#2fae3a',
+    'st-cherry-blossoms-pink': '#f3c6d0',
+    'st-classic-gray': '#55585e',
+    'st-clear-lime-green': 'rgba(200, 242, 28, 0.7)',
+    'st-black-metal': 'linear-gradient(135deg, #2a2b2e 0%, #ffffff 50%, #2a2b2e 100%)',
+    'st-gold-metal': 'linear-gradient(135deg, #d9a441 0%, #ffffff 50%, #d9a441 100%)',
+    'st-silver-metal': 'linear-gradient(135deg, #c8ccd2 0%, #ffffff 50%, #c8ccd2 100%)',
+    'st-red-metal': 'linear-gradient(135deg, #c81a24 0%, #ffffff 50%, #c81a24 100%)',
+    'fs-scarlet-red': '#8e1418',
+    'fs-heaven-blue': '#8ccfe8',
+    'fs-new-hope-gray': '#a0a4a9',
+    'fs-passion-red': '#d01c22',
+    'fs-soft-touch-black': '#1a1a1b',
+    'fs-original-white': '#f1f2f5',
+    'fs-cherry-blossoms-pink': '#f3c6d0',
+    'fs-blue': '#1565d8',
+    'fs-caution-yellow': '#f6b333',
+    'fs-racing-green': '#1e4b38',
     'solid-white': '#f2f3f5',
     'solid-black': '#1b1b1d',
     'solid-bright-orange': '#ff6a13',
@@ -775,6 +918,8 @@ function createColorButton(color, part, partConfig) {
 function getImageUrl(partConfig, color, layer) {
     // Capas propias (editables de Xbox) para los colores del catálogo nuevo
     if (usesLocalLayer(partConfig, color)) {
+        // Los sticks nuevos son una sola imagen (tapas); las piezas "base" quedan vacías
+        if (layer && layer.piece === 'base') return `${partConfig.localLayers}/none.${partConfig.localExt || 'png'}`;
         return `${partConfig.localLayers}/${color.color}.${partConfig.localExt || 'png'}`;
     }
     if (color.color === 'default' && !partConfig.basePath) {
@@ -822,7 +967,8 @@ function usesLocalLayer(partConfig, color) {
     // Todos los colores lisos (catálogo nuevo y mate) usan las capas propias;
     // las texturas siguen usando sus imágenes originales
     return !!(partConfig.localLayers && color && color.color !== 'default'
-        && !color.image && !color.images && color.type !== 'texturas');
+        && !color.image && !color.images && color.type !== 'texturas'
+        && (partConfig.localAll !== false || color.local));
 }
 
 function needsTint(partConfig, color) {
